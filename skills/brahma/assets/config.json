@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "preset": "standard",
+  "roles": {
+    "scout":       {"count": 1, "model": "sonnet", "effort": "medium", "agent": "Explore", "alias": "sanjaya"},
+    "researcher":  {"count": 3, "model": "opus", "effort": "high", "agent": "brahma-researcher", "alias": "sanjaya", "note": "no network tools; reads what the lead captured"},
+    "interviewer": {"count": 1, "model": "inherit", "effort": "inherit", "alias": "drishti"},
+    "finder":      {"count": "per-dimension", "model": "opus", "effort": "medium", "alias": "sanjaya"},
+    "hunter":      {"count": 2, "model": "opus", "effort": "medium", "alias": "vetala", "note": "passes per hunt area; 0 disables hunting"},
+    "merger":      {"count": 1, "model": "opus", "effort": "high", "alias": "vetala", "note": "also the voter: its clusters are the votes, confidence = distinct passes"},
+    "arbiter":     {"count": 1, "model": "fable", "effort": "medium", "alias": "yama", "note": "rules only on split verdicts; final read unless the preset skips it"},
+    "checker":     {"count": 1, "model": "haiku", "effort": "low", "alias": "vetala"},
+    "relocator":   {"count": 1, "model": "sonnet", "effort": "medium", "alias": "vetala", "note": "second quote check, only when the cheap check misses"},
+    "skeptic":     {"count": 3, "model": "opus", "effort": "high", "rule": "majority", "alias": "vetala", "escalate": true, "note": "with escalate, two vote first; the third only when they do not agree"},
+    "judge":       {"count": 2, "model": "opus", "effort": "high", "rule": "all-must-pass", "alias": "yama"},
+    "implementer": {"count": "per-area", "model": "opus", "effort": "high", "alias": "nirmana"}
+  },
+  "presets": {
+    "quick":    {"researcher.count": 1, "skeptic.count": 1, "judge.count": 1, "finder.effort": "medium", "scout.model": "haiku", "hunter.count": 0, "arbiter.count": 0},
+    "standard": {},
+    "deep":     {"researcher.count": 5, "skeptic.count": 3, "judge.count": 3, "finder.effort": "high", "scout.count": 2, "hunter.count": 2}
+  },
+  "caps": {
+    "findings_per_dimension": 6,
+    "dimension_caps": {"tests_verification": 12},
+    "research_sources_per_type": 8,
+    "research_window_years": 3,
+    "judge_rounds": 3,
+    "research_gap_rounds": 2,
+    "research_read_hops": 2,
+    "critic_rounds": 2,
+    "step_review_tries": 3,
+    "evidence_chars": 600,
+    "edge_cases_per_dimension": 5,
+    "report_min_severity": "low",
+    "min_confidence": 2,
+    "analyze_rounds": 2,
+    "converge_rounds": 2,
+    "claim_recheck_rounds": 2,
+    "reader_rounds": 2
+  },
+  "scanner_patterns": {},
+  "scanner_exclude": [],
+  "acknowledged_markers": [
+    "known weak spot", "known limitation", "known issue", "known gap", "known bug",
+    "flagged, not fixed", "not fixed", "not addressed", "not resolved", "won't fix",
+    "out of scope", "non-goal", "deferred", "limitation:", "caveat:"
+  ],
+  "team_rules": {},
+  "library_sources": {},
+  "research": {
+    "sources": [],
+    "blocked_hosts": ["gist.github.com", "github.com", "docs.gitlab.com"],
+    "private_domains": [],
+    "second_opinion": "high",
+    "claim_recheck_model": "sonnet",
+    "reader_check_model": "sonnet",
+    "policy": {
+      "hosts": ["export.arxiv.org", "arxiv.org", "api.crossref.org", "api.openalex.org", "api.semanticscholar.org",
+                "api2.openreview.net", "hn.algolia.com", "api.stackexchange.com", "api.github.com",
+                "raw.githubusercontent.com", "pypi.org", "pypistats.org", "api.securityscorecards.dev"],
+      "public_pages": false,
+      "max_requests": 150,
+      "max_searches": 20
+    }
+  },
+  "models_allowed": ["opus", "sonnet", "haiku", "fable", "inherit"],
+  "efforts_allowed": ["low", "medium", "high", "xhigh", "max", "inherit"]
+}
