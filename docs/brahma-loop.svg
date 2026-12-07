@@ -1,0 +1,447 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="1220" viewBox="0 0 1200 1220" role="img" aria-labelledby="title desc">
+<title id="title">The brahma loop</title>
+<desc id="desc">A lotus with six petals around brahma: research, plan, build, review, fix and learn, each leading to its steps in order, who does them, and what it produces. Each step links to its details in docs/steps.md.</desc>
+<rect x="8" y="8" width="1184" height="1204" rx="18" fill="#F4EAD5"/>
+<rect x="18" y="18" width="1164" height="1184" rx="12" fill="none" stroke="#B08A3E" stroke-width="1.2"/>
+<rect x="30" y="30" width="1140" height="1160" rx="8" fill="none" stroke="#B08A3E" stroke-width="0.6"/>
+<circle cx="48" cy="24" r="1.3" fill="#B08A3E"/><circle cx="48" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="61" cy="24" r="1.3" fill="#B08A3E"/><circle cx="61" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="74" cy="24" r="1.3" fill="#B08A3E"/><circle cx="74" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="87" cy="24" r="1.3" fill="#B08A3E"/><circle cx="87" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="100" cy="24" r="1.3" fill="#B08A3E"/><circle cx="100" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="113" cy="24" r="1.3" fill="#B08A3E"/><circle cx="113" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="126" cy="24" r="1.3" fill="#B08A3E"/><circle cx="126" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="139" cy="24" r="1.3" fill="#B08A3E"/><circle cx="139" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="152" cy="24" r="1.3" fill="#B08A3E"/><circle cx="152" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="165" cy="24" r="1.3" fill="#B08A3E"/><circle cx="165" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="178" cy="24" r="1.3" fill="#B08A3E"/><circle cx="178" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="191" cy="24" r="1.3" fill="#B08A3E"/><circle cx="191" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="204" cy="24" r="1.3" fill="#B08A3E"/><circle cx="204" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="217" cy="24" r="1.3" fill="#B08A3E"/><circle cx="217" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="230" cy="24" r="1.3" fill="#B08A3E"/><circle cx="230" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="243" cy="24" r="1.3" fill="#B08A3E"/><circle cx="243" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="256" cy="24" r="1.3" fill="#B08A3E"/><circle cx="256" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="269" cy="24" r="1.3" fill="#B08A3E"/><circle cx="269" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="282" cy="24" r="1.3" fill="#B08A3E"/><circle cx="282" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="295" cy="24" r="1.3" fill="#B08A3E"/><circle cx="295" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="308" cy="24" r="1.3" fill="#B08A3E"/><circle cx="308" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="321" cy="24" r="1.3" fill="#B08A3E"/><circle cx="321" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="334" cy="24" r="1.3" fill="#B08A3E"/><circle cx="334" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="347" cy="24" r="1.3" fill="#B08A3E"/><circle cx="347" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="360" cy="24" r="1.3" fill="#B08A3E"/><circle cx="360" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="373" cy="24" r="1.3" fill="#B08A3E"/><circle cx="373" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="386" cy="24" r="1.3" fill="#B08A3E"/><circle cx="386" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="399" cy="24" r="1.3" fill="#B08A3E"/><circle cx="399" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="412" cy="24" r="1.3" fill="#B08A3E"/><circle cx="412" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="425" cy="24" r="1.3" fill="#B08A3E"/><circle cx="425" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="438" cy="24" r="1.3" fill="#B08A3E"/><circle cx="438" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="451" cy="24" r="1.3" fill="#B08A3E"/><circle cx="451" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="464" cy="24" r="1.3" fill="#B08A3E"/><circle cx="464" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="477" cy="24" r="1.3" fill="#B08A3E"/><circle cx="477" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="490" cy="24" r="1.3" fill="#B08A3E"/><circle cx="490" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="503" cy="24" r="1.3" fill="#B08A3E"/><circle cx="503" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="516" cy="24" r="1.3" fill="#B08A3E"/><circle cx="516" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="529" cy="24" r="1.3" fill="#B08A3E"/><circle cx="529" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="542" cy="24" r="1.3" fill="#B08A3E"/><circle cx="542" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="555" cy="24" r="1.3" fill="#B08A3E"/><circle cx="555" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="568" cy="24" r="1.3" fill="#B08A3E"/><circle cx="568" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="581" cy="24" r="1.3" fill="#B08A3E"/><circle cx="581" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="594" cy="24" r="1.3" fill="#B08A3E"/><circle cx="594" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="607" cy="24" r="1.3" fill="#B08A3E"/><circle cx="607" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="620" cy="24" r="1.3" fill="#B08A3E"/><circle cx="620" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="633" cy="24" r="1.3" fill="#B08A3E"/><circle cx="633" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="646" cy="24" r="1.3" fill="#B08A3E"/><circle cx="646" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="659" cy="24" r="1.3" fill="#B08A3E"/><circle cx="659" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="672" cy="24" r="1.3" fill="#B08A3E"/><circle cx="672" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="685" cy="24" r="1.3" fill="#B08A3E"/><circle cx="685" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="698" cy="24" r="1.3" fill="#B08A3E"/><circle cx="698" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="711" cy="24" r="1.3" fill="#B08A3E"/><circle cx="711" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="724" cy="24" r="1.3" fill="#B08A3E"/><circle cx="724" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="737" cy="24" r="1.3" fill="#B08A3E"/><circle cx="737" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="750" cy="24" r="1.3" fill="#B08A3E"/><circle cx="750" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="763" cy="24" r="1.3" fill="#B08A3E"/><circle cx="763" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="776" cy="24" r="1.3" fill="#B08A3E"/><circle cx="776" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="789" cy="24" r="1.3" fill="#B08A3E"/><circle cx="789" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="802" cy="24" r="1.3" fill="#B08A3E"/><circle cx="802" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="815" cy="24" r="1.3" fill="#B08A3E"/><circle cx="815" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="828" cy="24" r="1.3" fill="#B08A3E"/><circle cx="828" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="841" cy="24" r="1.3" fill="#B08A3E"/><circle cx="841" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="854" cy="24" r="1.3" fill="#B08A3E"/><circle cx="854" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="867" cy="24" r="1.3" fill="#B08A3E"/><circle cx="867" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="880" cy="24" r="1.3" fill="#B08A3E"/><circle cx="880" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="893" cy="24" r="1.3" fill="#B08A3E"/><circle cx="893" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="906" cy="24" r="1.3" fill="#B08A3E"/><circle cx="906" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="919" cy="24" r="1.3" fill="#B08A3E"/><circle cx="919" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="932" cy="24" r="1.3" fill="#B08A3E"/><circle cx="932" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="945" cy="24" r="1.3" fill="#B08A3E"/><circle cx="945" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="958" cy="24" r="1.3" fill="#B08A3E"/><circle cx="958" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="971" cy="24" r="1.3" fill="#B08A3E"/><circle cx="971" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="984" cy="24" r="1.3" fill="#B08A3E"/><circle cx="984" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="997" cy="24" r="1.3" fill="#B08A3E"/><circle cx="997" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1010" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1010" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1023" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1023" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1036" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1036" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1049" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1049" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1062" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1062" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1075" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1075" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1088" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1088" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1101" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1101" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1114" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1114" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1127" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1127" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1140" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1140" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="1153" cy="24" r="1.3" fill="#B08A3E"/><circle cx="1153" cy="1196" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="48" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="48" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="61" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="61" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="74" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="74" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="87" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="87" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="100" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="100" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="113" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="113" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="126" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="126" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="139" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="139" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="152" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="152" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="165" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="165" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="178" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="178" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="191" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="191" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="204" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="204" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="217" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="217" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="230" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="230" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="243" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="243" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="256" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="256" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="269" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="269" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="282" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="282" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="295" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="295" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="308" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="308" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="321" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="321" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="334" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="334" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="347" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="347" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="360" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="360" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="373" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="373" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="386" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="386" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="399" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="399" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="412" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="412" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="425" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="425" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="438" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="438" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="451" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="451" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="464" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="464" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="477" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="477" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="490" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="490" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="503" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="503" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="516" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="516" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="529" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="529" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="542" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="542" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="555" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="555" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="568" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="568" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="581" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="581" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="594" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="594" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="607" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="607" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="620" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="620" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="633" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="633" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="646" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="646" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="659" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="659" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="672" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="672" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="685" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="685" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="698" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="698" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="711" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="711" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="724" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="724" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="737" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="737" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="750" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="750" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="763" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="763" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="776" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="776" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="789" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="789" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="802" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="802" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="815" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="815" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="828" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="828" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="841" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="841" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="854" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="854" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="867" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="867" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="880" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="880" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="893" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="893" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="906" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="906" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="919" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="919" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="932" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="932" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="945" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="945" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="958" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="958" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="971" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="971" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="984" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="984" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="997" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="997" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1010" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1010" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1023" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1023" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1036" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1036" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1049" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1049" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1062" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1062" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1075" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1075" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1088" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1088" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1101" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1101" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1114" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1114" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1127" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1127" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1140" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1140" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1153" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1153" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1166" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1166" r="1.3" fill="#B08A3E"/>
+<circle cx="24" cy="1179" r="1.3" fill="#B08A3E"/><circle cx="1176" cy="1179" r="1.3" fill="#B08A3E"/>
+<ellipse cx="24" cy="24" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(0 24 24)"/><ellipse cx="24" cy="24" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(45 24 24)"/><ellipse cx="24" cy="24" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(135 24 24)"/><circle cx="24" cy="24" r="2.4" fill="#B08A3E"/>
+<ellipse cx="1176" cy="24" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(0 1176 24)"/><ellipse cx="1176" cy="24" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(45 1176 24)"/><ellipse cx="1176" cy="24" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(90 1176 24)"/><ellipse cx="1176" cy="24" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(135 1176 24)"/><circle cx="1176" cy="24" r="2.4" fill="#B08A3E"/>
+<ellipse cx="24" cy="1196" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(0 24 1196)"/><ellipse cx="24" cy="1196" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(45 24 1196)"/><ellipse cx="24" cy="1196" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(90 24 1196)"/><ellipse cx="24" cy="1196" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(135 24 1196)"/><circle cx="24" cy="1196" r="2.4" fill="#B08A3E"/>
+<ellipse cx="1176" cy="1196" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(0 1176 1196)"/><ellipse cx="1176" cy="1196" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(45 1176 1196)"/><ellipse cx="1176" cy="1196" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(90 1176 1196)"/><ellipse cx="1176" cy="1196" rx="7" ry="2.9" fill="#B08A3E" transform="rotate(135 1176 1196)"/><circle cx="1176" cy="1196" r="2.4" fill="#B08A3E"/>
+<text x="600.0" y="112.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="30" font-weight="400" fill="#B08A3E" text-anchor="middle" font-style="italic">the brahma loop</text>
+<circle cx="560" cy="134" r="1.5" fill="#B08A3E"/><circle cx="570" cy="134" r="1.5" fill="#B08A3E"/><circle cx="580" cy="134" r="1.5" fill="#B08A3E"/><circle cx="590" cy="134" r="1.5" fill="#B08A3E"/><circle cx="600" cy="134" r="1.5" fill="#B08A3E"/><circle cx="610" cy="134" r="1.5" fill="#B08A3E"/><circle cx="620" cy="134" r="1.5" fill="#B08A3E"/><circle cx="630" cy="134" r="1.5" fill="#B08A3E"/><circle cx="640" cy="134" r="1.5" fill="#B08A3E"/>
+<text x="600.0" y="176.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="15" font-weight="400" fill="#6E5B4A" text-anchor="middle" data-max="420" >Six modes, used in order or one at a time.</text>
+<text x="600.0" y="199.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="15" font-weight="400" fill="#6E5B4A" text-anchor="middle" data-max="420" >Work is checked by agents that did not do it,</text>
+<text x="600.0" y="222.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="15" font-weight="400" fill="#6E5B4A" text-anchor="middle" data-max="420" >and nothing moves on without your decision.</text>
+<text x="600.0" y="245.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="15" font-weight="400" fill="#6E5B4A" text-anchor="middle" data-max="420" >Click a step for the details.</text>
+<path d="M487.0 409.3 Q425.5 394.0 364.0 394.0" fill="none" stroke="#6E5B4A" stroke-width="1.1" stroke-dasharray="1 4" stroke-linecap="round"/>
+<circle cx="364.0" cy="394.0" r="2.6" fill="#2F4A7A"/>
+<path d="M713.0 409.3 Q774.5 394.0 836.0 394.0" fill="none" stroke="#6E5B4A" stroke-width="1.1" stroke-dasharray="1 4" stroke-linecap="round"/>
+<circle cx="836.0" cy="394.0" r="2.6" fill="#5B6B2F"/>
+<path d="M826.0 605.0 Q831.0 602.0 836.0 602.0" fill="none" stroke="#6E5B4A" stroke-width="1.1" stroke-dasharray="1 4" stroke-linecap="round"/>
+<circle cx="836.0" cy="602.0" r="2.6" fill="#C28A14"/>
+<path d="M713.0 800.7 Q774.5 822.0 836.0 822.0" fill="none" stroke="#6E5B4A" stroke-width="1.1" stroke-dasharray="1 4" stroke-linecap="round"/>
+<circle cx="836.0" cy="822.0" r="2.6" fill="#A8322A"/>
+<path d="M487.0 800.7 Q425.5 822.0 364.0 822.0" fill="none" stroke="#6E5B4A" stroke-width="1.1" stroke-dasharray="1 4" stroke-linecap="round"/>
+<circle cx="364.0" cy="822.0" r="2.6" fill="#1E6B6B"/>
+<path d="M374.0 605.0 Q369.0 602.0 364.0 602.0" fill="none" stroke="#6E5B4A" stroke-width="1.1" stroke-dasharray="1 4" stroke-linecap="round"/>
+<circle cx="364.0" cy="602.0" r="2.6" fill="#8A4B2A"/>
+<circle cx="600" cy="605" r="204" fill="none" stroke="#B08A3E" stroke-width="1"/>
+<circle cx="812.0" cy="605.0" r="1.7" fill="#B08A3E"/>
+<circle cx="811.2" cy="623.5" r="1.7" fill="#B08A3E"/>
+<circle cx="808.8" cy="641.8" r="1.7" fill="#B08A3E"/>
+<circle cx="804.8" cy="659.9" r="1.7" fill="#B08A3E"/>
+<circle cx="799.2" cy="677.5" r="1.7" fill="#B08A3E"/>
+<circle cx="792.1" cy="694.6" r="1.7" fill="#B08A3E"/>
+<circle cx="783.6" cy="711.0" r="1.7" fill="#B08A3E"/>
+<circle cx="773.7" cy="726.6" r="1.7" fill="#B08A3E"/>
+<circle cx="762.4" cy="741.3" r="1.7" fill="#B08A3E"/>
+<circle cx="749.9" cy="754.9" r="1.7" fill="#B08A3E"/>
+<circle cx="736.3" cy="767.4" r="1.7" fill="#B08A3E"/>
+<circle cx="721.6" cy="778.7" r="1.7" fill="#B08A3E"/>
+<circle cx="706.0" cy="788.6" r="1.7" fill="#B08A3E"/>
+<circle cx="689.6" cy="797.1" r="1.7" fill="#B08A3E"/>
+<circle cx="672.5" cy="804.2" r="1.7" fill="#B08A3E"/>
+<circle cx="654.9" cy="809.8" r="1.7" fill="#B08A3E"/>
+<circle cx="636.8" cy="813.8" r="1.7" fill="#B08A3E"/>
+<circle cx="618.5" cy="816.2" r="1.7" fill="#B08A3E"/>
+<circle cx="600.0" cy="817.0" r="1.7" fill="#B08A3E"/>
+<circle cx="581.5" cy="816.2" r="1.7" fill="#B08A3E"/>
+<circle cx="563.2" cy="813.8" r="1.7" fill="#B08A3E"/>
+<circle cx="545.1" cy="809.8" r="1.7" fill="#B08A3E"/>
+<circle cx="527.5" cy="804.2" r="1.7" fill="#B08A3E"/>
+<circle cx="510.4" cy="797.1" r="1.7" fill="#B08A3E"/>
+<circle cx="494.0" cy="788.6" r="1.7" fill="#B08A3E"/>
+<circle cx="478.4" cy="778.7" r="1.7" fill="#B08A3E"/>
+<circle cx="463.7" cy="767.4" r="1.7" fill="#B08A3E"/>
+<circle cx="450.1" cy="754.9" r="1.7" fill="#B08A3E"/>
+<circle cx="437.6" cy="741.3" r="1.7" fill="#B08A3E"/>
+<circle cx="426.3" cy="726.6" r="1.7" fill="#B08A3E"/>
+<circle cx="416.4" cy="711.0" r="1.7" fill="#B08A3E"/>
+<circle cx="407.9" cy="694.6" r="1.7" fill="#B08A3E"/>
+<circle cx="400.8" cy="677.5" r="1.7" fill="#B08A3E"/>
+<circle cx="395.2" cy="659.9" r="1.7" fill="#B08A3E"/>
+<circle cx="391.2" cy="641.8" r="1.7" fill="#B08A3E"/>
+<circle cx="388.8" cy="623.5" r="1.7" fill="#B08A3E"/>
+<circle cx="388.0" cy="605.0" r="1.7" fill="#B08A3E"/>
+<circle cx="388.8" cy="586.5" r="1.7" fill="#B08A3E"/>
+<circle cx="391.2" cy="568.2" r="1.7" fill="#B08A3E"/>
+<circle cx="395.2" cy="550.1" r="1.7" fill="#B08A3E"/>
+<circle cx="400.8" cy="532.5" r="1.7" fill="#B08A3E"/>
+<circle cx="407.9" cy="515.4" r="1.7" fill="#B08A3E"/>
+<circle cx="416.4" cy="499.0" r="1.7" fill="#B08A3E"/>
+<circle cx="426.3" cy="483.4" r="1.7" fill="#B08A3E"/>
+<circle cx="437.6" cy="468.7" r="1.7" fill="#B08A3E"/>
+<circle cx="450.1" cy="455.1" r="1.7" fill="#B08A3E"/>
+<circle cx="463.7" cy="442.6" r="1.7" fill="#B08A3E"/>
+<circle cx="478.4" cy="431.3" r="1.7" fill="#B08A3E"/>
+<circle cx="494.0" cy="421.4" r="1.7" fill="#B08A3E"/>
+<circle cx="510.4" cy="412.9" r="1.7" fill="#B08A3E"/>
+<circle cx="527.5" cy="405.8" r="1.7" fill="#B08A3E"/>
+<circle cx="545.1" cy="400.2" r="1.7" fill="#B08A3E"/>
+<circle cx="563.2" cy="396.2" r="1.7" fill="#B08A3E"/>
+<circle cx="581.5" cy="393.8" r="1.7" fill="#B08A3E"/>
+<circle cx="600.0" cy="393.0" r="1.7" fill="#B08A3E"/>
+<circle cx="618.5" cy="393.8" r="1.7" fill="#B08A3E"/>
+<circle cx="636.8" cy="396.2" r="1.7" fill="#B08A3E"/>
+<circle cx="654.9" cy="400.2" r="1.7" fill="#B08A3E"/>
+<circle cx="672.5" cy="405.8" r="1.7" fill="#B08A3E"/>
+<circle cx="689.6" cy="412.9" r="1.7" fill="#B08A3E"/>
+<circle cx="706.0" cy="421.4" r="1.7" fill="#B08A3E"/>
+<circle cx="721.6" cy="431.3" r="1.7" fill="#B08A3E"/>
+<circle cx="736.3" cy="442.6" r="1.7" fill="#B08A3E"/>
+<circle cx="749.9" cy="455.1" r="1.7" fill="#B08A3E"/>
+<circle cx="762.4" cy="468.7" r="1.7" fill="#B08A3E"/>
+<circle cx="773.7" cy="483.4" r="1.7" fill="#B08A3E"/>
+<circle cx="783.6" cy="499.0" r="1.7" fill="#B08A3E"/>
+<circle cx="792.1" cy="515.4" r="1.7" fill="#B08A3E"/>
+<circle cx="799.2" cy="532.5" r="1.7" fill="#B08A3E"/>
+<circle cx="804.8" cy="550.1" r="1.7" fill="#B08A3E"/>
+<circle cx="808.8" cy="568.2" r="1.7" fill="#B08A3E"/>
+<circle cx="811.2" cy="586.5" r="1.7" fill="#B08A3E"/>
+<circle cx="600" cy="605" r="220" fill="none" stroke="#B08A3E" stroke-width="0.6"/>
+<path d="M579.7 523.5 C562.1 489.7 585.0 468.8 600.0 453.0 C615.0 468.8 637.9 489.7 620.3 523.5 A84 84 0 0 0 579.7 523.5 Z" fill="#B08A3E" fill-opacity="0.38"/>
+<path d="M660.4 546.6 C680.9 514.5 710.4 523.9 731.6 529.0 C725.5 549.9 718.8 580.2 680.7 581.8 A84 84 0 0 0 660.4 546.6 Z" fill="#B08A3E" fill-opacity="0.38"/>
+<path d="M680.7 628.2 C718.8 629.8 725.5 660.1 731.6 681.0 C710.4 686.1 680.9 695.5 660.4 663.4 A84 84 0 0 0 680.7 628.2 Z" fill="#B08A3E" fill-opacity="0.38"/>
+<path d="M620.3 686.5 C637.9 720.3 615.0 741.2 600.0 757.0 C585.0 741.2 562.1 720.3 579.7 686.5 A84 84 0 0 0 620.3 686.5 Z" fill="#B08A3E" fill-opacity="0.38"/>
+<path d="M539.6 663.4 C519.1 695.5 489.6 686.1 468.4 681.0 C474.5 660.1 481.2 629.8 519.3 628.2 A84 84 0 0 0 539.6 663.4 Z" fill="#B08A3E" fill-opacity="0.38"/>
+<path d="M519.3 581.8 C481.2 580.2 474.5 549.9 468.4 529.0 C489.6 523.9 519.1 514.5 539.6 546.6 A84 84 0 0 0 519.3 581.8 Z" fill="#B08A3E" fill-opacity="0.38"/>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research" target="_top"><title>research: details</title><path d="M535.7 551.0 C481.1 524.8 494.1 474.3 504.0 438.7 C539.7 447.9 590.0 461.9 585.4 522.3 A84 84 0 0 0 535.7 551.0 Z" fill="#2F4A7A"/><text x="531.0" y="494.5" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="26" font-weight="700" fill="#F4EAD5" text-anchor="middle" >1</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan" target="_top"><title>plan: details</title><path d="M614.6 522.3 C610.0 461.9 660.3 447.9 696.0 438.7 C705.9 474.3 718.9 524.8 664.3 551.0 A84 84 0 0 0 614.6 522.3 Z" fill="#5B6B2F"/><text x="669.0" y="494.5" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="26" font-weight="700" fill="#F4EAD5" text-anchor="middle" >2</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build" target="_top"><title>build: details</title><path d="M678.9 576.3 C728.9 542.1 766.2 578.7 792.0 605.0 C766.2 631.3 728.9 667.9 678.9 633.7 A84 84 0 0 0 678.9 576.3 Z" fill="#C28A14"/><text x="738.0" y="614.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="26" font-weight="700" fill="#F4EAD5" text-anchor="middle" >3</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review" target="_top"><title>review: details</title><path d="M664.3 659.0 C718.9 685.2 705.9 735.7 696.0 771.3 C660.3 762.1 610.0 748.1 614.6 687.7 A84 84 0 0 0 664.3 659.0 Z" fill="#A8322A"/><text x="669.0" y="733.5" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="26" font-weight="700" fill="#F4EAD5" text-anchor="middle" >4</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix" target="_top"><title>fix: details</title><path d="M585.4 687.7 C590.0 748.1 539.7 762.1 504.0 771.3 C494.1 735.7 481.1 685.2 535.7 659.0 A84 84 0 0 0 585.4 687.7 Z" fill="#1E6B6B"/><text x="531.0" y="733.5" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="26" font-weight="700" fill="#F4EAD5" text-anchor="middle" >5</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn" target="_top"><title>learn: details</title><path d="M521.1 633.7 C471.1 667.9 433.8 631.3 408.0 605.0 C433.8 578.7 471.1 542.1 521.1 576.3 A84 84 0 0 0 521.1 633.7 Z" fill="#8A4B2A"/><text x="462.0" y="614.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="26" font-weight="700" fill="#F4EAD5" text-anchor="middle" >6</text></a>
+<circle cx="600" cy="605" r="76" fill="#2B211B" stroke="#B08A3E" stroke-width="1.5"/>
+<circle cx="667.0" cy="605.0" r="1.4" fill="#B08A3E"/>
+<circle cx="664.7" cy="622.3" r="1.4" fill="#B08A3E"/>
+<circle cx="658.0" cy="638.5" r="1.4" fill="#B08A3E"/>
+<circle cx="647.4" cy="652.4" r="1.4" fill="#B08A3E"/>
+<circle cx="633.5" cy="663.0" r="1.4" fill="#B08A3E"/>
+<circle cx="617.3" cy="669.7" r="1.4" fill="#B08A3E"/>
+<circle cx="600.0" cy="672.0" r="1.4" fill="#B08A3E"/>
+<circle cx="582.7" cy="669.7" r="1.4" fill="#B08A3E"/>
+<circle cx="566.5" cy="663.0" r="1.4" fill="#B08A3E"/>
+<circle cx="552.6" cy="652.4" r="1.4" fill="#B08A3E"/>
+<circle cx="542.0" cy="638.5" r="1.4" fill="#B08A3E"/>
+<circle cx="535.3" cy="622.3" r="1.4" fill="#B08A3E"/>
+<circle cx="533.0" cy="605.0" r="1.4" fill="#B08A3E"/>
+<circle cx="535.3" cy="587.7" r="1.4" fill="#B08A3E"/>
+<circle cx="542.0" cy="571.5" r="1.4" fill="#B08A3E"/>
+<circle cx="552.6" cy="557.6" r="1.4" fill="#B08A3E"/>
+<circle cx="566.5" cy="547.0" r="1.4" fill="#B08A3E"/>
+<circle cx="582.7" cy="540.3" r="1.4" fill="#B08A3E"/>
+<circle cx="600.0" cy="538.0" r="1.4" fill="#B08A3E"/>
+<circle cx="617.3" cy="540.3" r="1.4" fill="#B08A3E"/>
+<circle cx="633.5" cy="547.0" r="1.4" fill="#B08A3E"/>
+<circle cx="647.4" cy="557.6" r="1.4" fill="#B08A3E"/>
+<circle cx="658.0" cy="571.5" r="1.4" fill="#B08A3E"/>
+<circle cx="664.7" cy="587.7" r="1.4" fill="#B08A3E"/>
+<text x="600.0" y="614.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="27" font-weight="400" fill="#F4EAD5" text-anchor="middle" font-style="italic">brahma</text>
+<path d="M521.9 378.1 A240 240 0 0 1 678.1 378.1" fill="none" stroke="#6E5B4A" stroke-width="1.6"/>
+<polygon points="678.1,378.1 669.1,379.6 672.0,371.3" fill="#6E5B4A"/>
+<path d="M757.5 423.9 A240 240 0 0 1 835.6 559.2" fill="none" stroke="#6E5B4A" stroke-width="1.6"/>
+<polygon points="835.6,559.2 829.7,552.2 838.4,550.5" fill="#6E5B4A"/>
+<path d="M835.6 650.8 A240 240 0 0 1 757.5 786.1" fill="none" stroke="#6E5B4A" stroke-width="1.6"/>
+<polygon points="757.5,786.1 760.6,777.6 766.4,784.2" fill="#6E5B4A"/>
+<path d="M678.1 831.9 A240 240 0 0 1 521.9 831.9" fill="none" stroke="#6E5B4A" stroke-width="1.6"/>
+<polygon points="521.9,831.9 530.9,830.4 528.0,838.7" fill="#6E5B4A"/>
+<path d="M442.5 786.1 A240 240 0 0 1 364.4 650.8" fill="none" stroke="#6E5B4A" stroke-width="1.6"/>
+<polygon points="364.4,650.8 370.3,657.8 361.6,659.5" fill="#6E5B4A"/>
+<path d="M364.4 559.2 A240 240 0 0 1 442.5 423.9" fill="none" stroke="#B08A3E" stroke-width="1.6" stroke-dasharray="4 5"/>
+<polygon points="442.5,423.9 439.4,432.4 433.6,425.8" fill="#B08A3E"/>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research" target="_top"><title>research: details</title><text x="40.0" y="74.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="28" font-weight="700" fill="#2F4A7A" text-anchor="start" >research</text><text x="352.0" y="74.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#2F4A7A" text-anchor="end" >/sanjaya</text></a>
+<text x="40.0" y="98.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="312" font-style="italic">settle the decision before you design</text>
+<line x1="40" y1="112" x2="352" y2="112" stroke="#2F4A7A" stroke-width="0.8" stroke-dasharray="1 4" stroke-linecap="round"/>
+<line x1="64" y1="135.5" x2="64" y2="355.5" stroke="#2F4A7A" stroke-width="1.2" stroke-opacity="0.55"/>
+<polygon points="64.0,163.1 60.4,157.1 67.6,157.1" fill="#2F4A7A"/>
+<polygon points="64.0,207.1 60.4,201.1 67.6,201.1" fill="#2F4A7A"/>
+<polygon points="64.0,251.1 60.4,245.1 67.6,245.1" fill="#2F4A7A"/>
+<polygon points="64.0,295.1 60.4,289.1 67.6,289.1" fill="#2F4A7A"/>
+<polygon points="64.0,339.1 60.4,333.1 67.6,333.1" fill="#2F4A7A"/>
+<path d="M55 355.5 H53 a5 5 0 0 1 -5 -5 V228.5 a5 5 0 0 1 5 -5 H53" fill="none" stroke="#2F4A7A" stroke-width="1.3"/>
+<polygon points="57.6,223.5 51.6,219.9 51.6,227.1" fill="#2F4A7A"/>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-1" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-1" target="_top"><title>Frame the decision: details</title><rect x="40" y="123" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="64" cy="135.5" r="4" fill="#2F4A7A"/><text x="86.0" y="140.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Frame the decision</text><text x="86.0" y="157.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >problem, scope, scale, timeline, options</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-2" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-2" target="_top"><title>Approve options and cruxes: details</title><rect x="40" y="167" width="312" height="40" fill="#000" fill-opacity="0"/><rect x="51" y="172.5" width="26" height="14" rx="7" fill="#2B211B"/><text x="64.0" y="182.7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F4EAD5" text-anchor="middle" >YOU</text><text x="86.0" y="184.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Approve options and cruxes</text><text x="86.0" y="201.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >do nothing and reuse come first</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-3" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-3" target="_top"><title>Search papers, the web and repos: details</title><rect x="40" y="211" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="64" cy="223.5" r="8" fill="#F4EAD5"/><circle cx="59.5" cy="226.3" r="2.6" fill="#2F4A7A"/><circle cx="68.5" cy="226.3" r="2.6" fill="#2F4A7A"/><circle cx="64" cy="218.9" r="2.6" fill="#2F4A7A"/><text x="86.0" y="228.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Search papers, the web and repos</text><text x="86.0" y="245.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >scholarly APIs, the web, GitHub, PyPI</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-4" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-4" target="_top"><title>Approve each round's reads: details</title><rect x="40" y="255" width="312" height="40" fill="#000" fill-opacity="0"/><rect x="51" y="260.5" width="26" height="14" rx="7" fill="#2B211B"/><text x="64.0" y="270.7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F4EAD5" text-anchor="middle" >YOU</text><text x="86.0" y="272.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Approve each round's reads</text><text x="86.0" y="289.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >one batch per round, public pages only</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-5" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-5" target="_top"><title>Read every related page: details</title><rect x="40" y="299" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="64" cy="311.5" r="8" fill="#F4EAD5"/><circle cx="59.5" cy="314.3" r="2.6" fill="#2F4A7A"/><circle cx="68.5" cy="314.3" r="2.6" fill="#2F4A7A"/><circle cx="64" cy="306.9" r="2.6" fill="#2F4A7A"/><text x="86.0" y="316.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Read every related page</text><text x="86.0" y="333.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >papers and PDFs, docs, code, advisories</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-6" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#research-6" target="_top"><title>Settle the decision: details</title><rect x="40" y="343" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="64" cy="355.5" r="4" fill="#2F4A7A"/><text x="86.0" y="360.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Settle the decision</text><text x="86.0" y="377.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >stop when no answer could change it</text></a>
+<text x="56.0" y="404.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A7A" text-anchor="start" >↳</text>
+<text x="86.0" y="404.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#2F4A7A" text-anchor="start" data-max="266" >research.md</text>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan" target="_top"><title>plan: details</title><text x="848.0" y="74.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="28" font-weight="700" fill="#5B6B2F" text-anchor="start" >plan</text><text x="1160.0" y="74.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#5B6B2F" text-anchor="end" >/drishti</text></a>
+<text x="848.0" y="98.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="312" font-style="italic">turn an idea into checks you approved</text>
+<line x1="848" y1="112" x2="1160" y2="112" stroke="#5B6B2F" stroke-width="0.8" stroke-dasharray="1 4" stroke-linecap="round"/>
+<line x1="872" y1="135.5" x2="872" y2="355.5" stroke="#5B6B2F" stroke-width="1.2" stroke-opacity="0.55"/>
+<polygon points="872.0,163.1 868.4,157.1 875.6,157.1" fill="#5B6B2F"/>
+<polygon points="872.0,207.1 868.4,201.1 875.6,201.1" fill="#5B6B2F"/>
+<polygon points="872.0,251.1 868.4,245.1 875.6,245.1" fill="#5B6B2F"/>
+<polygon points="872.0,295.1 868.4,289.1 875.6,289.1" fill="#5B6B2F"/>
+<polygon points="872.0,339.1 868.4,333.1 875.6,333.1" fill="#5B6B2F"/>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-1" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-1" target="_top"><title>A scout maps the code: details</title><rect x="848" y="123" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="135.5" r="4" fill="#5B6B2F"/><text x="894.0" y="140.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >A scout maps the code</text><text x="894.0" y="157.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >more under deep, three in change mode</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-2" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-2" target="_top"><title>Interview rounds: details</title><rect x="848" y="167" width="312" height="40" fill="#000" fill-opacity="0"/><rect x="859" y="172.5" width="26" height="14" rx="7" fill="#2B211B"/><text x="872.0" y="182.7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F4EAD5" text-anchor="middle" >YOU</text><text x="894.0" y="184.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Interview rounds</text><text x="894.0" y="201.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >until nothing is guessed</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-3" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-3" target="_top"><title>Blind critic: details</title><rect x="848" y="211" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="223.5" r="4" fill="#5B6B2F"/><text x="894.0" y="228.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Blind critic</text><text x="894.0" y="245.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >attacks the draft without your context</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-4" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-4" target="_top"><title>Settle every design choice: details</title><rect x="848" y="255" width="312" height="40" fill="#000" fill-opacity="0"/><rect x="859" y="260.5" width="26" height="14" rx="7" fill="#2B211B"/><text x="872.0" y="270.7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F4EAD5" text-anchor="middle" >YOU</text><text x="894.0" y="272.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Settle every design choice</text><text x="894.0" y="289.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >options with a recommendation</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-5" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-5" target="_top"><title>Analyze gate: details</title><rect x="848" y="299" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="311.5" r="4" fill="#5B6B2F"/><text x="894.0" y="316.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Analyze gate</text><text x="894.0" y="333.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >conflicts, gaps and stale claims</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-6" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#plan-6" target="_top"><title>Approve each milestone: details</title><rect x="848" y="343" width="312" height="40" fill="#000" fill-opacity="0"/><rect x="859" y="348.5" width="26" height="14" rx="7" fill="#2B211B"/><text x="872.0" y="358.7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F4EAD5" text-anchor="middle" >YOU</text><text x="894.0" y="360.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Approve each milestone</text><text x="894.0" y="377.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >the plan is accepted one part at a time</text></a>
+<text x="864.0" y="404.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#5B6B2F" text-anchor="start" >↳</text>
+<text x="894.0" y="404.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#5B6B2F" text-anchor="start" data-max="266" >requirements.md · plan.md</text>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build" target="_top"><title>build: details</title><text x="848.0" y="452.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="28" font-weight="700" fill="#C28A14" text-anchor="start" >build</text><text x="1160.0" y="452.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#C28A14" text-anchor="end" >/nirmana</text></a>
+<text x="848.0" y="476.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="312" font-style="italic">one reviewed step at a time</text>
+<line x1="848" y1="490" x2="1160" y2="490" stroke="#C28A14" stroke-width="0.8" stroke-dasharray="1 4" stroke-linecap="round"/>
+<line x1="872" y1="513.5" x2="872" y2="733.5" stroke="#C28A14" stroke-width="1.2" stroke-opacity="0.55"/>
+<polygon points="872.0,541.1 868.4,535.1 875.6,535.1" fill="#C28A14"/>
+<polygon points="872.0,585.1 868.4,579.1 875.6,579.1" fill="#C28A14"/>
+<polygon points="872.0,629.1 868.4,623.1 875.6,623.1" fill="#C28A14"/>
+<polygon points="872.0,673.1 868.4,667.1 875.6,667.1" fill="#C28A14"/>
+<polygon points="872.0,717.1 868.4,711.1 875.6,711.1" fill="#C28A14"/>
+<path d="M863 601.5 H861 a5 5 0 0 1 -5 -5 V518.5 a5 5 0 0 1 5 -5 H861" fill="none" stroke="#C28A14" stroke-width="1.3"/>
+<polygon points="865.6,513.5 859.6,509.9 859.6,517.1" fill="#C28A14"/>
+<path d="M863 645.5 H856 a5 5 0 0 1 -5 -5 V518.5 a5 5 0 0 1 5 -5 H861" fill="none" stroke="#C28A14" stroke-width="1.3"/>
+<polygon points="865.6,513.5 859.6,509.9 859.6,517.1" fill="#C28A14"/>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-1" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-1" target="_top"><title>Failing test first: details</title><rect x="848" y="501" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="513.5" r="4" fill="#C28A14"/><text x="894.0" y="518.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Failing test first</text><text x="894.0" y="535.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >then the smallest change that passes</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-2" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-2" target="_top"><title>Lint and self-review: details</title><rect x="848" y="545" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="557.5" r="4" fill="#C28A14"/><text x="894.0" y="562.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Lint and self-review</text><text x="894.0" y="579.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >lint script, then a read of the diff</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-3" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-3" target="_top"><title>Independent reviewer: details</title><rect x="848" y="589" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="601.5" r="4" fill="#C28A14"/><text x="894.0" y="606.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Independent reviewer</text><text x="894.0" y="623.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >did not write it · a fail redoes the step</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-4" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-4" target="_top"><title>Your check-in: details</title><rect x="848" y="633" width="312" height="40" fill="#000" fill-opacity="0"/><rect x="859" y="638.5" width="26" height="14" rx="7" fill="#2B211B"/><text x="872.0" y="648.7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F4EAD5" text-anchor="middle" >YOU</text><text x="894.0" y="650.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Your check-in</text><text x="894.0" y="667.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >continue, change or stop · then next step</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-5" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-5" target="_top"><title>Judges grade every check: details</title><rect x="848" y="677" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="689.5" r="8" fill="#F4EAD5"/><circle cx="867.5" cy="692.3" r="2.6" fill="#C28A14"/><circle cx="876.5" cy="692.3" r="2.6" fill="#C28A14"/><circle cx="872" cy="684.9" r="2.6" fill="#C28A14"/><text x="894.0" y="694.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Judges grade every check</text><text x="894.0" y="711.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >met, partial, missing or contradicted</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-6" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#build-6" target="_top"><title>Converge: details</title><rect x="848" y="721" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="733.5" r="4" fill="#C28A14"/><text x="894.0" y="738.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Converge</text><text x="894.0" y="755.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >what the plan promised but is missing</text></a>
+<text x="864.0" y="782.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#C28A14" text-anchor="start" >↳</text>
+<text x="894.0" y="782.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#C28A14" text-anchor="start" data-max="266" >branch + living spec</text>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review" target="_top"><title>review: details</title><text x="848.0" y="830.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="28" font-weight="700" fill="#A8322A" text-anchor="start" >review</text><text x="1160.0" y="830.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#A8322A" text-anchor="end" >/vetala</text></a>
+<text x="848.0" y="854.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="312" font-style="italic">only findings that survive proof</text>
+<line x1="848" y1="868" x2="1160" y2="868" stroke="#A8322A" stroke-width="0.8" stroke-dasharray="1 4" stroke-linecap="round"/>
+<line x1="872" y1="891.5" x2="872" y2="1111.5" stroke="#A8322A" stroke-width="1.2" stroke-opacity="0.55"/>
+<polygon points="872.0,919.1 868.4,913.1 875.6,913.1" fill="#A8322A"/>
+<polygon points="872.0,963.1 868.4,957.1 875.6,957.1" fill="#A8322A"/>
+<polygon points="872.0,1007.1 868.4,1001.1 875.6,1001.1" fill="#A8322A"/>
+<polygon points="872.0,1051.1 868.4,1045.1 875.6,1045.1" fill="#A8322A"/>
+<polygon points="872.0,1095.1 868.4,1089.1 875.6,1089.1" fill="#A8322A"/>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-1" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-1" target="_top"><title>Scope and pin the commits: details</title><rect x="848" y="879" width="312" height="40" fill="#000" fill-opacity="0"/><path d="M872 886.0 L877.5 891.5 L872 897.0 L866.5 891.5 Z" fill="#F4EAD5" stroke="#A8322A" stroke-width="1.5"/><text x="894.0" y="896.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Scope and pin the commits</text><text x="894.0" y="913.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >dimensions, preset and a secret scan</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-2" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-2" target="_top"><title>Finders and hunters: details</title><rect x="848" y="923" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="935.5" r="8" fill="#F4EAD5"/><circle cx="867.5" cy="938.3" r="2.6" fill="#A8322A"/><circle cx="876.5" cy="938.3" r="2.6" fill="#A8322A"/><circle cx="872" cy="930.9" r="2.6" fill="#A8322A"/><text x="894.0" y="940.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Finders and hunters</text><text x="894.0" y="957.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >12 dimensions · 4 attack areas</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-3" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-3" target="_top"><title>Merge duplicates: details</title><rect x="848" y="967" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="979.5" r="4" fill="#A8322A"/><text x="894.0" y="984.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Merge duplicates</text><text x="894.0" y="1001.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >agreement becomes confidence</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-4" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-4" target="_top"><title>Quote-check every finding: details</title><rect x="848" y="1011" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="1023.5" r="4" fill="#A8322A"/><text x="894.0" y="1028.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Quote-check every finding</text><text x="894.0" y="1045.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >a stronger model re-locates a miss</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-5" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-5" target="_top"><title>Skeptics: details</title><rect x="848" y="1055" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="1067.5" r="8" fill="#F4EAD5"/><circle cx="867.5" cy="1070.3" r="2.6" fill="#A8322A"/><circle cx="876.5" cy="1070.3" r="2.6" fill="#A8322A"/><circle cx="872" cy="1062.9" r="2.6" fill="#A8322A"/><text x="894.0" y="1072.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Skeptics</text><text x="894.0" y="1089.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >prove it with a command or a quote</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-6" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#review-6" target="_top"><title>Arbiter: details</title><rect x="848" y="1099" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="872" cy="1111.5" r="4" fill="#A8322A"/><text x="894.0" y="1116.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Arbiter</text><text x="894.0" y="1133.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >rules only on split verdicts</text></a>
+<text x="864.0" y="1160.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#A8322A" text-anchor="start" >↳</text>
+<text x="894.0" y="1160.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#A8322A" text-anchor="start" data-max="266" >report + review page</text>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix" target="_top"><title>fix: details</title><text x="40.0" y="830.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="28" font-weight="700" fill="#1E6B6B" text-anchor="start" >fix</text><text x="352.0" y="830.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#1E6B6B" text-anchor="end" >/sanjivani</text></a>
+<text x="40.0" y="854.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="312" font-style="italic">your call on every finding</text>
+<line x1="40" y1="868" x2="352" y2="868" stroke="#1E6B6B" stroke-width="0.8" stroke-dasharray="1 4" stroke-linecap="round"/>
+<line x1="64" y1="891.5" x2="64" y2="1067.5" stroke="#1E6B6B" stroke-width="1.2" stroke-opacity="0.55"/>
+<polygon points="64.0,919.1 60.4,913.1 67.6,913.1" fill="#1E6B6B"/>
+<polygon points="64.0,963.1 60.4,957.1 67.6,957.1" fill="#1E6B6B"/>
+<polygon points="64.0,1007.1 60.4,1001.1 67.6,1001.1" fill="#1E6B6B"/>
+<polygon points="64.0,1051.1 60.4,1045.1 67.6,1045.1" fill="#1E6B6B"/>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-1" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-1" target="_top"><title>Pick a fix for each finding: details</title><rect x="40" y="879" width="312" height="40" fill="#000" fill-opacity="0"/><rect x="51" y="884.5" width="26" height="14" rx="7" fill="#2B211B"/><text x="64.0" y="894.7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F4EAD5" text-anchor="middle" >YOU</text><text x="86.0" y="896.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Pick a fix for each finding</text><text x="86.0" y="913.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >a fix, an alternative, or don’t fix</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-2" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-2" target="_top"><title>Remember every no: details</title><rect x="40" y="923" width="312" height="40" fill="#000" fill-opacity="0"/><path d="M64 930.0 L69.5 935.5 L64 941.0 L58.5 935.5 Z" fill="#F4EAD5" stroke="#1E6B6B" stroke-width="1.5"/><text x="86.0" y="940.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Remember every no</text><text x="86.0" y="957.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >look-alikes are never raised again</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-3" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-3" target="_top"><title>Writers apply your picks: details</title><rect x="40" y="967" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="64" cy="979.5" r="4" fill="#1E6B6B"/><text x="86.0" y="984.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Writers apply your picks</text><text x="86.0" y="1001.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >with a regression test</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-4" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-4" target="_top"><title>Lint the result: details</title><rect x="40" y="1011" width="312" height="40" fill="#000" fill-opacity="0"/><path d="M64 1018.0 L69.5 1023.5 L64 1029.0 L58.5 1023.5 Z" fill="#F4EAD5" stroke="#1E6B6B" stroke-width="1.5"/><text x="86.0" y="1028.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Lint the result</text><text x="86.0" y="1045.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >changed files only</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-5" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#fix-5" target="_top"><title>Update the report and page: details</title><rect x="40" y="1055" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="64" cy="1067.5" r="4" fill="#1E6B6B"/><text x="86.0" y="1072.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Update the report and page</text><text x="86.0" y="1089.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >a status on every finding</text></a>
+<text x="56.0" y="1160.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E6B6B" text-anchor="start" >↳</text>
+<text x="86.0" y="1160.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#1E6B6B" text-anchor="start" data-max="266" >fixes in your working tree</text>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn" target="_top"><title>learn: details</title><text x="40.0" y="452.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="28" font-weight="700" fill="#8A4B2A" text-anchor="start" >learn</text><text x="352.0" y="452.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#8A4B2A" text-anchor="end" >/medha</text></a>
+<text x="40.0" y="476.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="312" font-style="italic">gets better with every run</text>
+<line x1="40" y1="490" x2="352" y2="490" stroke="#8A4B2A" stroke-width="0.8" stroke-dasharray="1 4" stroke-linecap="round"/>
+<line x1="64" y1="513.5" x2="64" y2="689.5" stroke="#8A4B2A" stroke-width="1.2" stroke-opacity="0.55"/>
+<polygon points="64.0,541.1 60.4,535.1 67.6,535.1" fill="#8A4B2A"/>
+<polygon points="64.0,585.1 60.4,579.1 67.6,579.1" fill="#8A4B2A"/>
+<polygon points="64.0,629.1 60.4,623.1 67.6,623.1" fill="#8A4B2A"/>
+<polygon points="64.0,673.1 60.4,667.1 67.6,667.1" fill="#8A4B2A"/>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-1" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-1" target="_top"><title>Capture a lesson: details</title><rect x="40" y="501" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="64" cy="513.5" r="4" fill="#8A4B2A"/><text x="86.0" y="518.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Capture a lesson</text><text x="86.0" y="535.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >offered at the end of every run</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-2" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-2" target="_top"><title>Make it reproducible: details</title><rect x="40" y="545" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="64" cy="557.5" r="4" fill="#8A4B2A"/><text x="86.0" y="562.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Make it reproducible</text><text x="86.0" y="579.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >a command, a test or a note</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-3" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-3" target="_top"><title>Stage a fix to brahma: details</title><rect x="40" y="589" width="312" height="40" fill="#000" fill-opacity="0"/><circle cx="64" cy="601.5" r="4" fill="#8A4B2A"/><text x="86.0" y="606.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Stage a fix to brahma</text><text x="86.0" y="623.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >a baseline copy and a proposed copy</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-4" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-4" target="_top"><title>Evaluate it: details</title><rect x="40" y="633" width="312" height="40" fill="#000" fill-opacity="0"/><path d="M64 640.0 L69.5 645.5 L64 651.0 L58.5 645.5 Z" fill="#F4EAD5" stroke="#8A4B2A" stroke-width="1.5"/><text x="86.0" y="650.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Evaluate it</text><text x="86.0" y="667.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >fails before, passes after, held-out pass</text></a>
+<a href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-5" xlink:href="https://github.com/DarshanBhansali/brahma/blob/main/docs/steps.md#learn-5" target="_top"><title>Approve the exact diff: details</title><rect x="40" y="677" width="312" height="40" fill="#000" fill-opacity="0"/><rect x="51" y="682.5" width="26" height="14" rx="7" fill="#2B211B"/><text x="64.0" y="692.7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F4EAD5" text-anchor="middle" >YOU</text><text x="86.0" y="694.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B211B" text-anchor="start" data-max="266" >Approve the exact diff</text><text x="86.0" y="711.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6E5B4A" text-anchor="start" data-max="266" >nothing changes without you</text></a>
+<text x="56.0" y="782.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#8A4B2A" text-anchor="start" >↳</text>
+<text x="86.0" y="782.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#8A4B2A" text-anchor="start" data-max="266" >every mode improves</text>
+<circle cx="418" cy="930" r="4" fill="#6E5B4A"/>
+<text x="440.0" y="935.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" font-style="italic">an agent</text>
+<circle cx="608" cy="930" r="8" fill="#F4EAD5"/><circle cx="603.5" cy="932.8" r="2.6" fill="#6E5B4A"/><circle cx="612.5" cy="932.8" r="2.6" fill="#6E5B4A"/><circle cx="608" cy="925.4" r="2.6" fill="#6E5B4A"/>
+<text x="630.0" y="935.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" font-style="italic">several agents</text>
+<path d="M418 954.5 L423.5 960 L418 965.5 L412.5 960 Z" fill="#F4EAD5" stroke="#6E5B4A" stroke-width="1.5"/>
+<text x="440.0" y="965.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" font-style="italic">a check, no model</text>
+<rect x="595" y="953" width="26" height="14" rx="7" fill="#2B211B"/><text x="608.0" y="963.2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F4EAD5" text-anchor="middle" >YOU</text>
+<text x="630.0" y="965.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" font-style="italic">your decision</text>
+<line x1="418" y1="981" x2="418" y2="999" stroke="#6E5B4A" stroke-width="1.2"/><polygon points="418.0,995.6 414.4,989.6 421.6,989.6" fill="#6E5B4A"/>
+<text x="440.0" y="995.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" font-style="italic">then the next step</text>
+<path d="M614 997 H604 a4 4 0 0 1 -4 -4 V987 a4 4 0 0 1 4 -4 H611" fill="none" stroke="#6E5B4A" stroke-width="1.3"/><polygon points="616.6,983.0 610.6,979.4 610.6,986.6" fill="#6E5B4A"/>
+<text x="630.0" y="995.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" font-style="italic">repeats until it passes</text>
+<text x="412.0" y="1025.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#6E5B4A" text-anchor="start" >↳</text>
+<text x="440.0" y="1025.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" font-style="italic">what you get</text>
+<path d="M598 1022 q10 -12 20 0" fill="none" stroke="#B08A3E" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="630.0" y="1025.0" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif" font-size="14" font-weight="400" fill="#6E5B4A" text-anchor="start" font-style="italic">lessons feed every mode</text>
+</svg>
