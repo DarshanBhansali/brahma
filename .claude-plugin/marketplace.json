@@ -8,7 +8,7 @@
       "name": "brahma",
       "source": "./",
       "description": "Research harness for Claude Code: settle a technical decision before you design, with options, cruxes and evidence from papers, the web and real code, every claim checked against what was fetched. Plan, build, review, fix and learn modes are a work in progress.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

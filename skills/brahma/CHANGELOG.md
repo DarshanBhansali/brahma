@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.1 (2026-12-08)
+
+Fixes from the first install trial.
+
+- Research runs outside a git repository, as documented: `query_check.py`
+  checks that capture folders are Git-excluded only inside a work tree (they
+  must still be under `.claude/specs/`). It refused every batch before.
+- Saved web searches count against the run policy's `max_searches`: approving
+  a search checks the cap, saving it spends it. `--save-search` needs the same
+  approval flags as the search (`--policy` and `--policy-sha256`, or
+  `--approved-sha256`). The usage file is `<policy stem>.usage.json`.
+- Research mode asks the token budget in step 3, with scale and timeline, and
+  creates the execution record there, before step 4's scout; step 6 shows the
+  depth's cost against it.
+- Tests: test_research_plugin_trial.py.
+
 ## 1.0.0 (2026-12-07)
 
 First public release: research mode (`/brahma research`, `/sanjaya`).
