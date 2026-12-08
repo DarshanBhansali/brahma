@@ -59,13 +59,15 @@ rest are fetched. Fragments (#...) are stripped. Each entry records the HTTP sta
 --policy <policy.json> --policy-sha256 <digest> replaces per-request approval with one
 approved run policy: {"hosts": [...], "public_pages": bool, "max_requests": n,
 "max_searches": n}. Every URL must be on a listed host (or a public page when
-public_pages is true), and the run's totals, kept in <policy>.usage.json, stay
+public_pages is true), and the run's totals, kept beside it in <policy stem>.usage.json
+(policy.usage.json for policy.json), stay
 under the caps; anything else is refused. All other checks are unchanged.
 
---request <search.json> --save-search <host output file> --repo <repo> --out <new folder>
-saves an approved web search's results without retyping them: the host tool's "Links: [...]"
+--request <search.json> --save-search <host output file> --repo <repo> --out <new folder>,
+with the same --approved-sha256 (or --policy and --policy-sha256) as its approval, saves an approved web search's results without retyping them: the host tool's "Links: [...]"
 list becomes results, the rest its summary, written as 001.json with an index.json entry whose
-status is "search" (results are leads, never counted as fetched). Nothing is fetched.
+status is "search" (results are leads, never counted as fetched). Nothing is fetched. A search
+counts against max_searches when it is saved, not when it is approved.
 
 A captured PDF also gets a best-effort NNN.extracted.txt (text drawn from its content streams,
 standard library only), unless too little readable text comes out.
@@ -607,6 +609,37 @@ def capture_batch(urls, folder, terms, opener=None, policy=None, resolver=None, 
             "refused": sum(e["status"] == "refused" for e in index)}
 
 
+def require_private(repo, paths):
+    """Inside a git work tree the paths must be Git-excluded; outside one there is no repository to
+    commit them to, so nothing is checked."""
+    from snapshot import git_bytes, require_excluded
+    try:
+        inside = git_bytes(repo, "rev-parse", "--is-inside-work-tree").strip() == b"true"
+    except (OSError, RuntimeError):
+        inside = False
+    if inside:
+        require_excluded(repo, paths)
+
+
+def load_run_policy(repo, run_policy, run_policy_approval, payload):
+    """Check the approved run policy covers this request; return (usage_path, usage, spend)."""
+    from run_state import digest, private_path
+
+    run_policy = private_path(repo, run_policy)
+    usage_path = run_policy.with_name(run_policy.stem + ".usage.json")
+    require_private(repo, [run_policy, usage_path])
+    if digest(run_policy.read_bytes()) != run_policy_approval:
+        raise ValueError("run policy does not match its approved bytes")
+    usage = json.loads(usage_path.read_text(encoding="utf-8")) if usage_path.exists() else {}
+    return usage_path, usage, within_policy(json.loads(run_policy.read_bytes()), payload, usage)
+
+
+def record_usage(usage_path, usage, spend):
+    usage["requests"] = usage.get("requests", 0) + spend[0]
+    usage["searches"] = usage.get("searches", 0) + spend[1]
+    usage_path.write_text(json.dumps(usage), encoding="utf-8")
+
+
 def within_policy(rules, payload, usage):
     """Raise unless the request fits an approved run policy; return (requests, searches) it uses."""
     if isinstance(payload, dict):
@@ -641,18 +674,25 @@ def parse_search_output(text):
     return results, summary[:20_000]
 
 
-def save_search(repo, output, request, host_output, terms):
+def save_search(repo, output, request, host_output, terms, approval=None, run_policy=None,
+                run_policy_approval=None):
     """Write an approved web search's results as a batch folder: index.json plus 001.json. The entry's
-    status is "search", so research_check never counts a result URL as fetched."""
-    from run_state import private_path
-    from snapshot import require_excluded
+    status is "search", so research_check never counts a result URL as fetched. Under a run policy
+    the search counts against max_searches here, once it is saved."""
+    from run_state import digest, private_path
 
     repo = Path(repo).resolve()
     request, output = private_path(repo, request), private_path(repo, output)
-    require_excluded(repo, [request, output])
-    payload = json.loads(request.read_bytes())
+    require_private(repo, [request, output])
+    raw = request.read_bytes()
+    payload = json.loads(raw)
     if not isinstance(payload, dict) or set(payload) != {"web_search"}:
         raise ValueError("the request is not a web search")
+    usage_path = None
+    if run_policy is not None:
+        usage_path, usage, spend = load_run_policy(repo, run_policy, run_policy_approval, payload)
+    elif approval is None or digest(raw) != approval:
+        raise ValueError("web search does not match its approved bytes")
     query = validate_search(payload["web_search"], terms)
     if output.exists():
         raise FileExistsError(str(output))
@@ -663,46 +703,38 @@ def save_search(repo, output, request, host_output, terms):
     (output / "index.json").write_text(json.dumps([{"n": 1, "url": "web-search:" + query, "status": "search",
                                                     "body": "001.json", "results": len(results)}], indent=2),
                                        encoding="utf-8")
+    if usage_path is not None:
+        record_usage(usage_path, usage, spend)
     return {"query": query, "results": len(results)}
 
 
 def capture_outbound(repo, output, request, approval, terms, opener=None, policy=None, resolver=None,
                      run_policy=None, run_policy_approval=None):
     from run_state import digest, private_path
-    from snapshot import require_excluded
 
     repo = Path(repo).resolve()
     request = private_path(repo, request)
     output = private_path(repo, output)
-    require_excluded(repo, [request, output])
+    require_private(repo, [request, output])
     raw = request.read_bytes()
     payload = json.loads(raw)
     usage_path, usage, spend = None, None, (0, 0)
     if run_policy is not None:
-        run_policy = private_path(repo, run_policy)
-        usage_path = run_policy.with_name(run_policy.stem + ".usage.json")
-        require_excluded(repo, [run_policy, usage_path])
-        if digest(run_policy.read_bytes()) != run_policy_approval:
-            raise ValueError("run policy does not match its approved bytes")
-        usage = json.loads(usage_path.read_text(encoding="utf-8")) if usage_path.exists() else {}
-        spend = within_policy(json.loads(run_policy.read_bytes()), payload, usage)
+        usage_path, usage, spend = load_run_policy(repo, run_policy, run_policy_approval, payload)
     elif digest(raw) != approval:
         raise ValueError("outbound request does not match its approved bytes")
 
     def spent():
         if usage_path is not None:
-            usage["requests"] = usage.get("requests", 0) + spend[0]
-            usage["searches"] = usage.get("searches", 0) + spend[1]
-            usage_path.write_text(json.dumps(usage), encoding="utf-8")
+            record_usage(usage_path, usage, spend)
 
     if isinstance(payload, dict):
         if set(payload) != {"web_search"}:
             raise ValueError("unknown outbound request shape")
         if output.exists():
             raise ValueError("search results path already exists")
-        query = validate_search(payload["web_search"], terms)
-        spent()
-        return {"web_search": query}
+        # Checked against max_searches here; save_search counts it once its results are saved.
+        return {"web_search": validate_search(payload["web_search"], terms)}
     if isinstance(payload, list):
         if output.exists():
             raise FileExistsError(str(output))
@@ -760,8 +792,12 @@ def main(argv=None):
     if args.request and args.save_search:
         if not args.out or not args.repo:
             parser.error("--save-search requires --request, --repo and --out")
+        if not (args.approved_sha256 or (args.policy and args.policy_sha256)):
+            parser.error("--save-search requires --approved-sha256 (or --policy with --policy-sha256)")
         try:
-            result = save_search(args.repo, args.out, args.request, args.save_search, terms)
+            result = save_search(args.repo, args.out, args.request, args.save_search, terms,
+                                 approval=args.approved_sha256, run_policy=args.policy,
+                                 run_policy_approval=args.policy_sha256)
         except (ValueError, OSError) as exc:
             print(json.dumps({"status": "unavailable", "reason": f"{type(exc).__name__}: {exc}"[:300]}))
             return 2
