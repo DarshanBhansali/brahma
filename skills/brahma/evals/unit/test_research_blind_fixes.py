@@ -2,6 +2,7 @@
 pass the query check, PDFs get text, web searches save without retyping, and watched packages are
 re-checked."""
 import datetime
+import hashlib
 import json
 import subprocess
 import sys
@@ -104,13 +105,15 @@ class SaveSearchTest(unittest.TestCase):
         self.captures.mkdir(parents=True)
         self.request = self.captures / "s01.json"
         self.request.write_text(json.dumps({"web_search": "structured logging retention"}), encoding="utf-8")
+        self.approval = hashlib.sha256(self.request.read_bytes()).hexdigest()
         self.output = self.repo / "host.txt"
         self.output.write_text('Web search results for query: "structured logging retention"\n\nLinks: '
                                '[{"title":"Log retention","url":"https://example.com/a"},{"title":"B","url":"https://example.org/b"}]'
                                '\n\nA summary of what the results say.', encoding="utf-8")
 
     def test_the_host_output_becomes_a_search_batch(self):
-        result = query_check.save_search(self.repo, self.captures / "s01", self.request, self.output, [])
+        result = query_check.save_search(self.repo, self.captures / "s01", self.request, self.output, [],
+                                         approval=self.approval)
         self.assertEqual(result, {"query": "structured logging retention", "results": 2})
         saved = json.loads((self.captures / "s01/001.json").read_text(encoding="utf-8"))
         self.assertEqual(saved["results"][1]["url"], "https://example.org/b")
@@ -120,7 +123,10 @@ class SaveSearchTest(unittest.TestCase):
 
     def test_a_withheld_term_or_a_url_request_is_refused(self):
         with self.assertRaises(ValueError):
-            query_check.save_search(self.repo, self.captures / "s02", self.request, self.output, ["retention"])
+            query_check.save_search(self.repo, self.captures / "s02", self.request, self.output, ["retention"],
+                                    approval=self.approval)
+        with self.assertRaisesRegex(ValueError, "approved bytes"):
+            query_check.save_search(self.repo, self.captures / "s04", self.request, self.output, [])
         self.request.write_text(json.dumps("https://example.com/a"), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "not a web search"):
             query_check.save_search(self.repo, self.captures / "s03", self.request, self.output, [])
