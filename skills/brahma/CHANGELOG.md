@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.2 (2026-12-09)
+
+Fix from a trial on Vertex AI.
+
+- A role whose model the provider refuses (a 403 such as Vertex AI's data
+  sharing requirement, or a model the project has not enabled) reruns once on
+  the session's model. Later roles on that model go straight to it, and the
+  user is told which model was refused and which roles switched
+  (`assets/execution.md`, "Refused model").
+- README: a Vertex AI and Bedrock note under Configure, with the
+  `ANTHROPIC_DEFAULT_*_MODEL` settings that fix it for good.
+
 ## 1.0.1 (2026-12-08)
 
 Fixes from the first install trial.
