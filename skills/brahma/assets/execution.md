@@ -54,6 +54,23 @@ record. Team export is disabled.
   bounds apply to discovery and verification dispatches; recording host-reported amounts
   does not establish enforceable token, spending or elapsed limits.
 
+## Refused model
+
+- A provider refusal is an agent that ends on an API error about access to its model (typically
+  "Agent terminated early due to an API error" followed by HTTP 403, `PERMISSION_DENIED`, a model not
+  found or not enabled, or "Your model provider refused the request"). It comes from Vertex AI or
+  Bedrock projects that have not enabled that model. Rate limits, overload and timeouts are not
+  refusals; they follow the normal retry allowance.
+- Settle the attempt `unavailable`, then dispatch the same assignment once with no `model`: the
+  session's model, which is running this skill and so is available. It counts against the retry
+  allowance for its purpose.
+- For the rest of the run, dispatch every role on the refused model straight to the session's model.
+  Where two roles should differ (the second opinion), say when both now run on the session's model.
+- Tell the user once per refused model, in your next message: the model, the provider's message in
+  one line, and the roles that ran on the session's model instead. Note it in the run's output. The
+  lasting fix is the README's note on Vertex AI and Bedrock.
+- If the session's model is refused too, stop new dispatches and report it.
+
 ## Verification and recovery
 
 - For Workflow continuation, use `checkpoint` with the settled attempt ID and the private

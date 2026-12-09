@@ -163,6 +163,12 @@ high). The second opinion runs on a different model from the researchers.
 - **Presets:** `quick` uses one researcher and no second opinion; `deep` uses five researchers.
 - **One-off overrides:** flags such as `--researchers 2` or `--researcher-model sonnet` change a role
   for one run.
+- **Vertex AI and Bedrock:** your project may not allow every model a role asks for. When one is
+  refused, brahma reruns that role on your session's model and tells you. To fix it for good, point
+  each model name at one your project allows with Claude Code's `ANTHROPIC_DEFAULT_OPUS_MODEL`,
+  `ANTHROPIC_DEFAULT_SONNET_MODEL`, `ANTHROPIC_DEFAULT_HAIKU_MODEL` and `ANTHROPIC_DEFAULT_FABLE_MODEL`
+  (the `env` block of `~/.claude/settings.json`). On Vertex AI, some Claude models also need data
+  sharing with Anthropic enabled for the project, which is your project admin's decision.
 
 **Your standards:** runtimes, data-protection rules and house style go in steering files,
 `~/.claude/steering/*.md` or `<repo>/.claude/steering/*.md`. Every agent gets them word for word.
