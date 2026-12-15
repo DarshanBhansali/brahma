@@ -91,6 +91,16 @@ def section(text, title):
     return match.group(1) if match else ""
 
 
+def section_lines(text, title):
+    """The 1-based line numbers of a section's body (its heading excluded); empty when it is absent."""
+    match = re.search(rf"^## {re.escape(title)}\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not match:
+        return set()
+    body = match.group(1)
+    first = text.count("\n", 0, match.start(1)) + 1
+    return set(range(first, first + body.count("\n") + (0 if body.endswith("\n") else 1)))
+
+
 def cells(line):
     """A table row's cells; an escaped pipe (\\|) stays inside its cell."""
     row = line.strip()
@@ -311,7 +321,13 @@ def check(path, previous=None):
         add(mid, "steps for a milestone that is not in the Milestones table")
     for fence in plan["fences"]:
         add("plan", "a fenced code block: " + fence.splitlines()[0][:60])
+    # The Coverage table's Proof column quotes requirements.md's checks, whose proof is a command, a test
+    # name or a file by design; the table is checked on its own (reviewed_coverage). What, not how, is the
+    # rule for the plan's own prose.
+    proof_lines = section_lines(plan["text"], "Coverage")
     for n, line in enumerate(plan["text"].splitlines(), 1):
+        if n in proof_lines:
+            continue
         bare = URLISH.sub("", line)
         for token in PATH.findall(bare):
             if token.lower() not in SPEC_FILES and not WORD_PAIR.match(token):

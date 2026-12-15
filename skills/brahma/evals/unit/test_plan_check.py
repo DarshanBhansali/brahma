@@ -420,6 +420,25 @@ class ScopedReviewTest(Base):
         self.fails_with(plan.replace("Checks 1-2 pass", "Checks 1, 2a, 2b and 7 pass"), "names Check 7, which requirements.md does not have",
                         "--requirements", req)
 
+    def test_a_written_coverage_table_passes_the_next_run(self):
+        # requirements.md's proof is a command and a file; the checker copies it into Coverage, and the
+        # rerun before the final yes must not reject what the first run wrote
+        req = self.requirements("## Checks\n\n- Check 1: prints ok — `python scripts/healthcheck.py` exits 0.\n"
+                                "- Check 2: b\n- Check 3: c\n- Check 4: README.md names it\n")
+        path = self.plan(GOOD)
+        code, out, _ = run("plan_check.py", "--plan", path, "--requirements", req, "--write")
+        self.assertEqual(code, 0, out)
+        self.assertIn("scripts/healthcheck.py", path.read_text(encoding="utf-8"))
+        code, out, _ = run("plan_check.py", "--plan", path, "--requirements", req, "--write")
+        self.assertEqual(code, 0, out)
+        # the same command in the plan's own prose still fails
+        prose = path.read_text(encoding="utf-8").replace("then record the list.",
+                                                         "then run `python scripts/healthcheck.py`.")
+        path.write_text(prose, encoding="utf-8")
+        code, out, _ = run("plan_check.py", "--plan", path, "--requirements", req, "--write")
+        self.assertEqual(code, 1)
+        self.assertIn("scripts/healthcheck.py", out)
+
     def test_an_existing_coverage_table_is_checked_not_rewritten(self):
         req = self.requirements("## Checks\n\n- Check 1: a\n- Check 2: b\n- Check 3: c\n- Check 4: d\n")
         path = self.plan(GOOD)
