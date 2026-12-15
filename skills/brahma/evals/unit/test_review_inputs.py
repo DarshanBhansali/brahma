@@ -51,6 +51,19 @@ class ReviewInputsTest(unittest.TestCase):
         self.assertFalse((run_dir / "target/data.csv").exists())
         self.assertTrue((run_dir / "target/app.py").exists())
 
+    def test_materialized_bytes_match_the_commit(self):
+        # Blobs are read in one batch; empty, CRLF and newline-free files must come out exact.
+        samples = {"empty.txt": b"", "nonl.py": b"x = 1", "dir/two.py": b"y\r\nz\n"}
+        for name, data in samples.items():
+            (self.repo / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.repo / name).write_bytes(data)
+        git(self.repo, "add", ".")
+        git(self.repo, "commit", "-qm", "samples")
+        (code, _, err), run_dir = self.capture(git(self.repo, "rev-parse", "HEAD"))
+        self.assertEqual(code, 0, err)
+        for name, data in {**samples, "app.py": (self.repo / "app.py").read_bytes()}.items():
+            self.assertEqual((run_dir / "target" / name).read_bytes(), data, name)
+
     def test_changed_screened_file_still_stops_the_capture(self):
         (self.repo / "data.csv").write_text("id,value\n1,3\n")
         git(self.repo, "commit", "-qam", "change data")
