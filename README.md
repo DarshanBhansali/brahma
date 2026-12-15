@@ -4,11 +4,11 @@
 researching prior art, writing the spec, building it step by step, reviewing the branch, fixing
 what's found, and learning from every run.
 
-> **This release ships research (`/sanjaya`) and plan (`/drishti`).** Build, review, fix and learn are a
-> work in progress; their sections below are placeholders for now.
+> **This release ships research (`/sanjaya`), plan (`/drishti`) and review (`/vetala`).** Build, fix and
+> learn are a work in progress; their sections below are placeholders for now.
 
 <p align="center"><a href="docs/steps.md"><img alt="The brahma loop: a lotus with six petals around brahma (research, plan, build, review, fix and learn), each leading to its steps, who does them, and what it produces" src="docs/brahma-loop.svg" width="100%"></a><br>
-<sub>Click the diagram for every step in detail. Research and plan are ready; the other petals are a work in progress.</sub></p>
+<sub>Click the diagram for every step in detail. Research, plan and review are ready; the other petals are a work in progress.</sub></p>
 
 ## Why brahma research
 
@@ -30,7 +30,7 @@ what's found, and learning from every run.
 /plugin install brahma@brahma
 ```
 
-With the plugin, add the `brahma:` prefix to the short names used below: `/brahma:sanjaya`.
+With the plugin, add the `brahma:` prefix to the short names used below: `/brahma:sanjaya`, `/brahma:vetala`.
 
 Or install locally: clone this repo, copy or link `skills/*` into `~/.claude/skills/`, and copy
 `agents/brahma-researcher.md` into `~/.claude/agents/`.
@@ -162,9 +162,44 @@ steps are what you, or an agent you direct, build from.
 
 Build the approved plan step by step, each step reviewed by an agent that didn't write it, then graded by judges.
 
-## Review: `/vetala`: work in progress
+## Review: `/vetala`
 
-An adversarial multi-agent review of a branch, every finding tried by skeptics before you see it.
+Find what's broken on a branch before you test it, with every changed file read and every finding
+ranked by its evidence.
+
+```mermaid
+flowchart LR
+    S[Scope] --> L[Slice] --> F[One pass per slice] --> M[Merge] --> G[Grounding check] --> O[Ranked report] --> C[Comment drafts]
+```
+
+- Pins exact commits, including uncommitted work, so every agent reads the same code. A deterministic
+  scanner checks for secrets, destructive SQL and personal paths before any model runs.
+- On a pushed pull request with CI, it reads the PR's check results instead of linting locally. On a
+  pull request it never runs the test suite: whether the tests prove the change is part of the review.
+- Splits the branch into slices along its folders, every changed file in exactly one (the coverage
+  ledger). Each slice gets the files it is most linked to (imports, file names, SQL objects) as context.
+- One comprehensive finder reads each slice in full, with the review checklist (correctness, tests,
+  security, data hygiene, SQL privilege, schema changes, runtime and more) and your team's rules.
+- Findings at one place are merged and kept once, with how many passes raised them.
+- A grounding check looks for each finding's quoted code at the cited lines and whether the branch
+  changed them. The evidence tier ranks the finding; nothing is deleted by a check or a vote.
+- A slice no pass returned is reported as NOT REVIEWED. Findings you've declined before aren't raised
+  again.
+- A comment check re-reads every finding in independent passes and drafts a short inline PR comment or
+  a skip for each; a majority makes a draft. Nothing is posted until you name the numbers and say yes.
+
+```
+/vetala                                  # current branch against main or master
+/vetala feature/x --base develop --deep
+/vetala --passes 2                       # two finder passes per slice
+/vetala --no-comments                    # skip the comment check
+```
+
+**Output:** `.claude/reviews/<branch>-<date>.md`, plus a review page with one card per finding
+(severity, evidence tier, impact, fix, alternatives), tick boxes, sorting, grouping and filters by
+severity, file kind, PR comment state, slice and folder, and the PR comment drafts.
+
+**Details:** [every review step](docs/steps.md#review)
 
 ## Fix: `/sanjivani`: work in progress
 
@@ -178,13 +213,27 @@ Turn what went wrong into lessons, folded back into the harness after a tested d
 
 ## Configure
 
-**Agents:** `skills/brahma/assets/config.json`. Research uses three roles in the standard preset:
-researchers (opus, high, ×3), a scout (sonnet, medium) and the claim checker (the skeptic role: opus,
-high). The second opinion runs on a different model from the researchers.
+**Agents:** `skills/brahma/assets/config.json`. The standard preset:
 
-- **Presets:** `quick` uses one researcher and no second opinion; `deep` uses five researchers.
-- **One-off overrides:** flags such as `--researchers 2` or `--researcher-model sonnet` change a role
-  for one run.
+| Role | Model · effort | Used by |
+|---|---|---|
+| researcher | opus · high (×3) | research |
+| scout | sonnet · medium | research, plan |
+| skeptic | opus · high | research claim check, plan critic and analyze gate |
+| finder | opus · medium (1 pass per slice) | review |
+| merger | opus · high | review |
+| checker | haiku · low | review grounding check |
+| relocator | sonnet · medium | review, when the checker misses a quote |
+| commenter | opus · medium (×3 passes) | review comment check |
+
+The research second opinion runs on a different model from the researchers.
+
+- **Presets:** `quick` uses one researcher, no second opinion and one comment pass; `deep` uses five
+  researchers and raises finder effort. Review picks a preset by the size of the diff unless you set one.
+- **One-off overrides:** flags such as `--researchers 2`, `--finder-model sonnet` or `--passes 2` change a
+  role for one run.
+- **Cost:** a review costs about one finder pass per slice, a cheap check per finding, and the comment
+  check's passes over batches of findings.
 - **Vertex AI and Bedrock:** your project may not allow every model a role asks for. When one is
   refused, brahma reruns that role on your session's model and tells you. To fix it for good, point
   each model name at one your project allows with Claude Code's `ANTHROPIC_DEFAULT_OPUS_MODEL`,
@@ -215,12 +264,15 @@ domains to keep private:
 
 - No `commit`, `push`, `checkout`, `switch`, `stash` or `reset` unless you say so in that session.
 - No data rows, personal identifiers or secrets in prompts, logs, specs or queries.
-- Everything it writes goes under `<repo>/.claude/specs/`, kept out of git through `.git/info/exclude`.
+- Agents that review never edit files. No PR comment is posted without your yes for those numbers.
+- Everything it writes goes under `<repo>/.claude/specs/` and `<repo>/.claude/reviews/`, kept out of git
+  through `.git/info/exclude`.
 - It shows the agent roster before anything launches, and asks before anything leaves your machine.
 
 ## Requirements
 
-- Claude Code with `AskUserQuestion` and a web search tool.
+- Claude Code with `AskUserQuestion` and a web search tool; review also needs the Workflow tool, and
+  `gh` for pull request CI results and posting comments.
 - git, and Python 3.9 or later. The scripts use the standard library only.
 - Developed on Windows with Git Bash; it hasn't been tested on macOS or Linux yet.
 
