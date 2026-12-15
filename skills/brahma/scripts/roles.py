@@ -15,7 +15,7 @@ Order of application: config.json roles, then the preset's dotted overrides
 opus, sonnet, haiku, fable, inherit; efforts one of low, medium, high, xhigh,
 max (config.json may replace these lists with "models_allowed" and
 "efforts_allowed", e.g. to allow effort "inherit"); a count is an integer >= 0
-(0 disables the role) or "per-dimension" / "per-area".
+(0 disables the role) or "per-slice" / "per-area".
 
 Prints a readable table, or with --json the resolved
 {"preset", "roles": {...}, "caps": {...}}. A bad value or an unknown role
@@ -36,18 +36,17 @@ ROLES = (
     "researcher",
     "interviewer",
     "finder",
-    "hunter",
     "merger",
     "checker",
     "relocator",
+    "commenter",
     "skeptic",
-    "arbiter",
     "judge",
     "implementer",
 )
 MODELS = ("opus", "sonnet", "haiku", "fable", "inherit")
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
-COUNT_WORDS = ("per-dimension", "per-area")
+COUNT_WORDS = ("per-slice", "per-area")
 FIELDS = ("count", "model", "effort", "rule", "agent", "alias", "escalate")
 DEFAULT_CONFIG = Path(__file__).resolve().parent.parent / "assets" / "config.json"
 
@@ -181,10 +180,8 @@ def build_parser():
     )
     parser.add_argument("--preset", help="quick, standard, deep, or a config preset")
     parser.add_argument("--json", action="store_true", help="print JSON")
-    parser.add_argument("--cap", help="nonnegative findings limit or 'none'")
+    parser.add_argument("--passes", help="review: finder passes per slice (default caps.slice_passes)")
     parser.add_argument("--sort", choices=("severity", "confidence"), default="severity")
-    parser.add_argument("--discovery", choices=("per_dimension", "grouped"), default="per_dimension")
-    parser.add_argument("--verification", choices=("majority", "singleton", "complementary"), default="majority")
     parser.add_argument("--acceptance", choices=("all_judges", "targeted"), default="all_judges")
     parser.add_argument("--specialty", action="append", default=[], help="show a named specialist profile")
     parser.add_argument("--risk", action="append", default=[], help="show profiles matching a named risk")
@@ -236,13 +233,10 @@ def main(argv=None):
         return 2
     try:
         resolved = resolve(config, args.preset, flags)
-        cap = args.cap if args.cap is not None else resolved["caps"].get("findings_per_dimension", 6)
-        if cap != "none":
-            if not str(cap).isascii() or not str(cap).isdigit():
-                raise ConfigError("cap must be a nonnegative integer or 'none'")
-            cap = int(cap)
-        resolved["review"] = {"cap": cap, "sort": args.sort, "discovery": args.discovery,
-                              "verification": args.verification}
+        passes = args.passes if args.passes is not None else resolved["caps"].get("slice_passes", 1)
+        if not str(passes).isascii() or not str(passes).isdigit() or int(passes) < 1:
+            raise ConfigError("passes must be a positive integer")
+        resolved["review"] = {"passes": int(passes), "sort": args.sort}
         resolved["acceptance"] = args.acceptance
         if args.specialty or args.risk:
             roster = json.loads((DEFAULT_CONFIG.parent / "specialists.json").read_text(encoding="utf-8"))
@@ -260,8 +254,8 @@ def main(argv=None):
         print(json.dumps(resolved, indent=2))
     else:
         print(format_table(resolved))
-        print("Review: cap %s, order %s, discovery %s, verification %s. Acceptance: %s." %
-              (cap, args.sort, args.discovery, args.verification, args.acceptance))
+        print("Review: %d pass%s per slice, order %s. Acceptance: %s." %
+              (resolved["review"]["passes"], "" if resolved["review"]["passes"] == 1 else "es", args.sort, args.acceptance))
         for profile in resolved.get("specialties", []):
             print("%s (%s): %s" % (profile["name"], profile["id"], profile["deliverable"]))
     return 0
