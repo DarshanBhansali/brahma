@@ -1,0 +1,150 @@
+"""comments.py (vetala comment check) and the page data it feeds: one numbering, votes, anchors, filters."""
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from util import SKILL, run
+
+
+def finding(title, slice_, file, severity="medium", fid=None):
+    return {"finding_id": fid or "F-" + title, "dimension": slice_, "title": title, "file": file, "lines": "2",
+            "severity": severity, "tier": "grounded", "confidence": 1, "claim": "c", "evidence": "e",
+            "impact": "i", "suggested_fix": "f", "votes": "grounded; 1 pass", "reasons": []}
+
+
+# The bug this guards: the workflow ordered ties by file, the renderer by slice then file, so the numbers
+# in chat and on the page disagreed from the first tie on. "s11" sorts before "s2" as text.
+RESULT = {"meta": {"branch": "feat", "head_sha": "x"}, "numbers": {}, "confirmed": [
+    finding("A-LOAD", "s2-load", "load/a.py"),
+    finding("B-WRITE", "s11-write", "write/REQUESTS.md"),
+    finding("C-HIGH", "s9-x", "z/test_z.py", severity="high"),
+]}
+
+
+class CommentsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        self.result = self.base / "review.json"
+        self.result.write_text(json.dumps(RESULT), encoding="utf-8")
+        self.repo = self.base / "repo"
+        (self.repo / "load").mkdir(parents=True)
+        (self.repo / "write").mkdir()
+        (self.repo / "load" / "a.py").write_text("one\ntwo\nthree\n", encoding="utf-8")
+        (self.repo / "write" / "REQUESTS.md").write_text("x\n" * 20, encoding="utf-8")
+        for cmd in (["init", "-q"], ["add", "-A"],
+                    ["-c", "user.email=t@example.com", "-c", "user.name=t", "commit", "-qm", "fixture"]):
+            subprocess.run(["git", "-C", str(self.repo), *cmd], check=True)
+        self.head = subprocess.run(["git", "-C", str(self.repo), "rev-parse", "HEAD"], capture_output=True,
+                                   text=True, check=True).stdout.strip()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_prep_numbers_match_render_report(self):
+        out = self.base / "md.md"
+        code, _, err = run("render_report.py", self.result, "--out", out)
+        self.assertIn(code, (0, 1), err)
+        table = {line.split("|")[4].strip().split(" [")[0]: int(line.split("|")[1])
+                 for line in out.read_text(encoding="utf-8").splitlines() if line.startswith("| ") and "[F-" in line}
+        code, stdout, err = run("comments.py", "prep", "--result", self.result, "--out-dir", self.base / "c")
+        self.assertEqual(code, 0, err)
+        prepped = {x["title"]: x["n"] for b in json.loads(stdout)["batches"]
+                   for x in json.loads(Path(b["path"]).read_text(encoding="utf-8"))}
+        self.assertEqual(prepped, table)
+        self.assertEqual(prepped["B-WRITE"], 2)  # slice s11 before s2, as the report numbers it
+
+    def test_workflow_orders_like_the_report(self):
+        node = subprocess.run(["node", str(SKILL / "evals" / "unit" / "workflow_checks.cjs")], capture_output=True,
+                              text=True)
+        self.assertEqual(node.returncode, 0, node.stderr)
+
+    def merge(self, results, comments=None):
+        res = self.base / "passes.json"
+        res.write_text(json.dumps(results), encoding="utf-8")
+        out = comments or self.base / "comments.json"
+        code, stdout, err = run("comments.py", "merge", "--result", self.result, "--results", res, "--repo",
+                                self.repo, "--head", self.head, "--out", out)
+        self.assertEqual(code, 0, err)
+        return json.loads(Path(out).read_text(encoding="utf-8"))
+
+    def test_votes_make_draft_split_or_skip(self):
+        post = {"decision": "POST", "path": "load/a.py", "line": 2, "body": "Fails &lt;here&gt;.", "reason": "r"}
+        skip = {"decision": "SKIP", "reason": "speculative"}
+        c = self.merge([dict(post, n=3, **{"pass": 1}), dict(post, n=3, **{"pass": 2}), dict(skip, n=3, **{"pass": 3}),
+                        dict(post, n=2, path="write/REQUESTS.md", **{"pass": 1}), dict(skip, n=2, **{"pass": 2}),
+                        dict(skip, n=2, **{"pass": 3}), dict(skip, n=1, **{"pass": 1})])
+        self.assertEqual((c["F-A-LOAD"]["state"], c["F-A-LOAD"]["votes"]), ("draft", "2/3"))
+        self.assertEqual(c["F-A-LOAD"]["draft"]["body"], "Fails <here>.")
+        self.assertEqual(c["F-B-WRITE"]["state"], "split")
+        self.assertEqual(c["F-C-HIGH"]["state"], "skip")
+        self.assertEqual(c["F-C-HIGH"]["skip_reasons"], ["speculative"])
+
+    def test_anchor_checked_at_pinned_commit(self):
+        base = {"decision": "POST", "body": "b", "reason": "r", "pass": 1}
+        c = self.merge([dict(base, n=3, path="a.py", line=2),  # suffix of load/a.py resolves
+                        dict(base, n=2, path="write/REQUESTS.md", start_line=1, line=12),  # range too long
+                        dict(base, n=1, path="z/test_z.py", line=1)])  # not in the commit
+        self.assertEqual(c["F-A-LOAD"]["draft"]["path"], "load/a.py")
+        self.assertEqual(c["F-A-LOAD"]["anchor_problem"], "")
+        self.assertEqual(c["F-B-WRITE"]["anchor_problem"], "bad line range")
+        self.assertEqual(c["F-C-HIGH"]["anchor_problem"], "file not at the pinned commit")
+
+    def test_posted_kept_and_not_reprepped(self):
+        comments = self.base / "comments.json"
+        comments.write_text(json.dumps({"F-A-LOAD": {"n": 3, "state": "posted", "url": "u", "votes": "1/1"}}),
+                            encoding="utf-8")
+        c = self.merge([{"n": 3, "decision": "SKIP", "reason": "r", "pass": 1}], comments)
+        self.assertEqual(c["F-A-LOAD"]["state"], "posted")
+        code, stdout, err = run("comments.py", "prep", "--result", self.result, "--out-dir", self.base / "c2",
+                                "--comments", comments)
+        self.assertEqual(json.loads(stdout)["findings"], 2)
+
+    def test_post_without_yes_only_prints(self):
+        comments = self.base / "comments.json"
+        comments.write_text(json.dumps({"F-A-LOAD": {"n": 3, "state": "draft", "votes": "3/3", "url": "",
+                                                     "draft": {"path": "load/a.py", "line": 2, "body": "b"},
+                                                     "anchor_problem": ""}}), encoding="utf-8")
+        code, stdout, err = run("comments.py", "post", "--comments", comments, "--pr", "1", "--repo-slug", "o/r",
+                                "--head", self.head, "--drafts")
+        self.assertEqual(code, 0, err)
+        self.assertIn("would post #3 at load/a.py:2", stdout)
+        self.assertEqual(json.loads(comments.read_text(encoding="utf-8"))["F-A-LOAD"]["state"], "draft")
+
+    def test_page_carries_kind_comment_verdict_and_filters(self):
+        comments = self.base / "comments.json"
+        comments.write_text(json.dumps({"F-A-LOAD": {"n": 3, "state": "draft", "votes": "2/3", "url": "",
+                                                     "draft": {"path": "load/a.py", "line": 2, "body": "b"},
+                                                     "anchor_problem": "", "skip_reasons": ["x"]}}), encoding="utf-8")
+        verdicts = self.base / "verdicts.json"
+        verdicts.write_text(json.dumps({"1": {"verdict": "confirmed", "note": "test_x"}}), encoding="utf-8")
+        page = self.base / "p.html"
+        code, _, err = run("render_artifact.py", self.result, "--out", page, "--comments", comments,
+                           "--verdicts", verdicts)
+        self.assertEqual(code, 0, err)
+        html = page.read_text(encoding="utf-8")
+        data = json.loads(html.split('id="review-data">', 1)[1].split("</script>", 1)[0].replace("<\\/", "</"))
+        by = {f["title"]: f for f in data["findings"]}
+        self.assertEqual(by["C-HIGH"]["kind"], "tests")
+        self.assertEqual(by["B-WRITE"]["kind"], "docs")
+        self.assertEqual(by["A-LOAD"]["kind"], "scripts")
+        self.assertEqual(by["B-WRITE"]["folder"], "write")
+        self.assertEqual(by["A-LOAD"]["comment"]["state"], "draft")
+        self.assertEqual(by["C-HIGH"]["test"]["verdict"], "confirmed")
+        self.assertTrue(data["has_comments"] and data["has_verdicts"])
+        for hook in ('id="f-slice"', 'id="f-folder"', 'group("Kind", "kind"', 'group("PR comment", "comment"',
+                     'group("Test", "test"'):
+            self.assertIn(hook, html)
+
+    def test_bad_comment_state_refused(self):
+        comments = self.base / "comments.json"
+        comments.write_text(json.dumps({"F-A-LOAD": {"n": 3, "state": "maybe"}}), encoding="utf-8")
+        code, _, err = run("render_artifact.py", self.result, "--out", self.base / "p.html", "--comments", comments)
+        self.assertEqual(code, 2)
+        self.assertIn("state", err)
+
+
+if __name__ == "__main__":
+    unittest.main()
