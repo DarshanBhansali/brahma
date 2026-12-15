@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: an inspection ledger. Summary strip, then a sticky toolbar, then one card per finding; reference sections fold away below. */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --ink: #16202b; --muted: #5a6573; --line: #d9dfe6; --accent: #1d5d8a;
+  --sev-high: #b42318; --sev-high-bg: #fdecea; --sev-medium: #a24a07; --sev-medium-bg: #fdf1e4;
+  --sev-low: #475467; --sev-low-bg: #eef1f4;
+  --st-fixed: #067647; --st-fixed-bg: #e5f5ec; --st-skipped: #8a5a00; --st-skipped-bg: #fbf2dc;
+  --st-declined: #5a6573; --st-declined-bg: #edf0f3; --st-reverted: #5b3fa0; --st-reverted-bg: #efeafb;
+  --st-open: #1d5d8a; --st-open-bg: #e6eff6; --done: #8a94a1;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1419; --surface: #161d25; --ink: #e2e8ee; --muted: #97a2af; --line: #27323d; --accent: #73b2df;
+  --sev-high: #f97066; --sev-high-bg: #3a1a18; --sev-medium: #f5b759; --sev-medium-bg: #3a2a12;
+  --sev-low: #a7b1bd; --sev-low-bg: #222b35;
+  --st-fixed: #5fd39a; --st-fixed-bg: #12301f; --st-skipped: #e8c46a; --st-skipped-bg: #332a12;
+  --st-declined: #a7b1bd; --st-declined-bg: #222b35; --st-reverted: #b9a3f0; --st-reverted-bg: #2a2140;
+  --st-open: #73b2df; --st-open-bg: #15293a; --done: #6b7684; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #0f1419; --surface: #161d25; --ink: #e2e8ee; --muted: #97a2af; --line: #27323d; --accent: #73b2df;
+  --sev-high: #f97066; --sev-high-bg: #3a1a18; --sev-medium: #f5b759; --sev-medium-bg: #3a2a12;
+  --sev-low: #a7b1bd; --sev-low-bg: #222b35;
+  --st-fixed: #5fd39a; --st-fixed-bg: #12301f; --st-skipped: #e8c46a; --st-skipped-bg: #332a12;
+  --st-declined: #a7b1bd; --st-declined-bg: #222b35; --st-reverted: #b9a3f0; --st-reverted-bg: #2a2140;
+  --st-open: #73b2df; --st-open-bg: #15293a; --done: #6b7684; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 1.1rem; font-weight: 600; }
+.eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; }
+.mono, code { font-family: var(--font-mono); font-size: 0.86em; }
+.muted { color: var(--muted); }
+header { display: grid; gap: 8px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 0.85rem; }
+.meta span { min-width: 0; overflow-wrap: anywhere; }
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.stat { background: var(--surface); padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.78rem; color: var(--muted); }
+.toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  padding-block: 10px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row label { font-size: 0.8rem; color: var(--muted); }
+input[type="search"], select { font: inherit; font-size: 0.88rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 0; }
+input[type="search"] { flex: 1 1 220px; }
+.chip-btn { font: inherit; font-size: 0.8rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.chip-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.count { font-size: 0.82rem; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+.callout { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--sev-high); border-radius: 8px;
+  padding: 14px 16px; display: grid; gap: 8px; }
+.callout ol, .callout ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.idlink { font-family: var(--font-mono); font-size: 0.85em; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.group { display: grid; gap: 10px; }
+.group h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; padding-top: 6px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.card.ticked { opacity: 0.62; }
+.card.flash { outline: 2px solid var(--accent); }
+.card-head { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.tick { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); cursor: pointer; }
+.title-line { display: grid; gap: 6px; min-width: 0; }
+.title-line h3 { font-size: 1rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--ink); padding: 0; }
+.title-line h3 .num { font-family: var(--font-mono); color: var(--muted); font-weight: 500; margin-right: 6px; }
+.labels { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; }
+.pill.tag { text-transform: none; letter-spacing: 0; font-weight: 500; background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.sev-high { color: var(--sev-high); background: var(--sev-high-bg); }
+.sev-medium { color: var(--sev-medium); background: var(--sev-medium-bg); }
+.sev-low { color: var(--sev-low); background: var(--sev-low-bg); }
+.st-open { color: var(--st-open); background: var(--st-open-bg); }
+.st-fixed { color: var(--st-fixed); background: var(--st-fixed-bg); }
+.st-skipped { color: var(--st-skipped); background: var(--st-skipped-bg); }
+.st-declined { color: var(--st-declined); background: var(--st-declined-bg); }
+.st-reverted { color: var(--st-reverted); background: var(--st-reverted-bg); }
+.cm-posted { color: var(--st-fixed); background: var(--st-fixed-bg); }
+.cm-draft { color: var(--st-open); background: var(--st-open-bg); }
+.cm-split { color: var(--st-skipped); background: var(--st-skipped-bg); }
+.cm-skip, .cm-duplicate { color: var(--st-declined); background: var(--st-declined-bg); }
+.comment { font-size: 0.86rem; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 8px 10px; display: grid; gap: 4px; }
+.comment .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment a { color: var(--accent); }
+.where { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.fields { display: grid; grid-template-columns: 8.5rem 1fr; gap: 6px 14px; margin: 0; }
+.fields dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; padding-top: 3px; }
+.fields dd { margin: 0; min-width: 0; overflow-wrap: anywhere; max-width: 72ch; }
+.fields dd.fix { border-left: 2px solid var(--accent); padding-left: 10px; }
+.alts { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.decision { font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+details { min-width: 0; }
+details > summary { cursor: pointer; font-size: 0.82rem; color: var(--muted); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.8rem; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 8px 0 0; max-height: 360px; overflow: auto; }
+.ref { display: grid; gap: 10px; }
+.ref > details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.ref > details > summary { font-size: 0.95rem; color: var(--ink); font-weight: 600; }
+.tablebox { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; font-size: 0.82rem; min-width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.empty { color: var(--muted); font-size: 0.9rem; padding: 18px; text-align: center; border: 1px dashed var(--line); border-radius: 8px; }
+@media (max-width: 560px) {
+  .fields { grid-template-columns: 1fr; }
+  .fields dt { padding-top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { .card { transition: opacity 0.15s; } }
+</style>
+
+<script type="application/json" id="review-data">__REVIEW_DATA__</script>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">vetala review</div>
+    <h1 id="h-title"></h1>
+    <div class="meta" id="h-meta"></div>
+  </header>
+  <section class="strip" id="strip" aria-label="Numbers"></section>
+  <section id="before" hidden></section>
+  <section class="toolbar" aria-label="Filter and sort">
+    <div class="row">
+      <input type="search" id="q" placeholder="Search title, file, claim" aria-label="Search findings">
+      <label for="sort">Sort</label>
+      <select id="sort">
+        <option value="n">Number</option>
+        <option value="severity">Severity</option>
+        <option value="confidence">Discovery agreement</option>
+        <option value="status">Status</option>
+        <option value="dimension">Dimension</option>
+        <option value="file">File</option>
+      </select>
+      <label for="group">Group</label>
+      <select id="group">
+        <option value="none">None</option>
+        <option value="status">Status</option>
+        <option value="severity">Severity</option>
+        <option value="kind">File kind</option>
+        <option value="comment">PR comment</option>
+        <option value="test">Test verdict</option>
+        <option value="dimension">Slice</option>
+        <option value="folder">Folder</option>
+        <option value="order">Suggested order</option>
+      </select>
+      <label for="f-slice">Slice</label>
+      <select id="f-slice"><option value="all">All</option></select>
+      <label for="f-folder">Folder</label>
+      <select id="f-folder"><option value="all">All</option></select>
+    </div>
+    <div class="row" id="chips"></div>
+  </section>
+  <section id="list" class="group" aria-live="polite"></section>
+  <section id="order" hidden></section>
+  <section class="ref" id="ref"></section>
+</div>
+
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById("review-data").textContent);
+  var SEV = { high: 0, medium: 1, low: 2 };
+  var ST = { open: 0, skipped: 1, reverted: 2, declined: 3, fixed: 4 };
+  var KEY = "vetala:" + (D.input_id || D.branch + ":" + D.date);
+  var state = { q: "", sort: D.sort === "confidence" ? "confidence" : "n", group: D.fix_pass ? "status" : "none", sev: "all", status: "all",
+    kind: "all", comment: "all", test: "all", slice: "all", folder: "all", ticks: {} };
+  var CM = { posted: 0, draft: 1, split: 2, skip: 3, duplicate: 4, none: 5 };
+  var TV = { confirmed: 0, partly: 1, reading: 2, untestable: 3, refuted: 4, none: 5 };
+  var KINDS = ["scripts", "sql", "tests", "docs", "config/data", "other"];
+  D.findings.forEach(function (f) {
+    f.kind = f.kind || f.area || "other";
+    f.cstate = f.comment ? f.comment.state : "none";
+    f.tverdict = f.test ? f.test.verdict : "none";
+  });
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); Object.assign(state, saved); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ sort: state.sort, group: state.group, ticks: state.ticks })); } catch (e) {} }
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "class") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function pill(cls, text) { return el("span", { class: "pill " + cls, text: text }); }
+  function jump(n) {
+    state.q = ""; ["sev", "status", "kind", "comment", "test", "slice", "folder"].forEach(function (k) { state[k] = "all"; });
+    document.getElementById("q").value = ""; syncSelects(); renderChips(); renderList();
+    var c = document.getElementById("f-" + n);
+    if (c) { c.scrollIntoView({ block: "center" }); c.classList.add("flash"); setTimeout(function () { c.classList.remove("flash"); }, 1400); }
+  }
+  function idlink(n) { var b = el("button", { class: "idlink", type: "button", text: "#" + n }); b.addEventListener("click", function () { jump(n); }); return b; }
+  function idlist(ids) { var s = el("span"); ids.forEach(function (n, i) { if (i) s.appendChild(document.createTextNode(", ")); s.appendChild(idlink(n)); }); return s; }
+  var byN = {}; D.findings.forEach(function (f) { byN[f.n] = f; });
+
+  // header
+  document.getElementById("h-title").textContent = D.branch;
+  var meta = document.getElementById("h-meta");
+  [["Range", D.range], ["Pinned", (D.head_sha || "").slice(0, 12)], ["Date", D.date], ["Checks", D.mechanical]].forEach(function (p) {
+    if (p[1]) meta.appendChild(el("span", null, [p[0] + ": ", el("span", { class: "mono", text: p[1] })]));
+  });
+
+  // numbers
+  var counts = { fixed: 0, open: 0 };
+  D.findings.forEach(function (f) { counts[f.status] = (counts[f.status] || 0) + 1; });
+  var stats = [["raised", D.numbers.raised], ["confirmed", D.numbers.confirmed], ["findings", D.findings.length], ["grounded", D.numbers.grounded], ["unverified", D.numbers.unverified], ["refuted", D.numbers.refuted]];
+  ["high", "medium", "low"].forEach(function (s) { stats.push([s, D.findings.filter(function (f) { return f.severity === s; }).length]); });
+  if (D.fix_pass) ["fixed", "skipped", "declined", "reverted", "open"].forEach(function (s) { if (counts[s]) stats.push([s, counts[s]]); });
+  if (D.has_comments) Object.keys(CM).forEach(function (s) {
+    var k = D.findings.filter(function (f) { return f.cstate === s; }).length;
+    if (k && s !== "none") stats.push(["comment " + s, k]);
+  });
+  var strip = document.getElementById("strip");
+  stats.forEach(function (s) { if (s[1] !== undefined && s[1] !== null) strip.appendChild(el("div", { class: "stat" }, [el("b", { text: String(s[1]) }), el("span", { text: s[0] })])); });
+
+  // before you test
+  if (D.before_you_test && D.before_you_test.length) {
+    var b = document.getElementById("before"); b.hidden = false;
+    var box = el("div", { class: "callout" }, [el("h2", { text: "Before you test" }), el("div", { class: "muted", text: "These block or mislead the test itself." })]);
+    var ul = el("ul");
+    D.before_you_test.forEach(function (n) { var f = byN[n]; if (f) ul.appendChild(el("li", null, [idlink(n), " ", f.title])); });
+    box.appendChild(ul); b.appendChild(box);
+  }
+
+  // filter chips
+  function renderChips() {
+    var row = document.getElementById("chips"); row.textContent = "";
+    function group(label, key, values) {
+      row.appendChild(el("span", { class: "eyebrow", text: label }));
+      ["all"].concat(values).forEach(function (v) {
+        var btn = el("button", { class: "chip-btn", type: "button", "aria-pressed": String(state[key] === v), text: v });
+        btn.addEventListener("click", function () { state[key] = v; renderChips(); renderList(); });
+        row.appendChild(btn);
+      });
+    }
+    function present(field, order) { return order.filter(function (v) { return D.findings.some(function (f) { return f[field] === v; }); }); }
+    group("Severity", "sev", ["high", "medium", "low"]);
+    group("Kind", "kind", present("kind", KINDS));
+    if (D.has_comments) group("PR comment", "comment", present("cstate", Object.keys(CM)));
+    if (D.has_verdicts) group("Test", "test", present("tverdict", Object.keys(TV)));
+    if (D.fix_pass) group("Status", "status", Object.keys(ST).filter(function (s) { return counts[s]; }));
+    row.appendChild(el("span", { class: "count", id: "count" }));
+  }
+
+  function matches(f) {
+    if (state.sev !== "all" && f.severity !== state.sev) return false;
+    if (state.status !== "all" && f.status !== state.status) return false;
+    if (state.kind !== "all" && f.kind !== state.kind) return false;
+    if (state.comment !== "all" && f.cstate !== state.comment) return false;
+    if (state.test !== "all" && f.tverdict !== state.test) return false;
+    if (state.slice !== "all" && f.dimension !== state.slice) return false;
+    if (state.folder !== "all" && f.folder !== state.folder) return false;
+    if (!state.q) return true;
+    var hay = [f.id, f.title, f.where, f.claim, f.impact, f.fix, f.dimension, f.kind, f.folder,
+      f.comment ? f.comment.body : ""].join(" ").toLowerCase();
+    return hay.indexOf(state.q.toLowerCase()) !== -1;
+  }
+  function cmp(a, b) {
+    var k = state.sort, x, y;
+    if (k === "severity") { x = SEV[a.severity]; y = SEV[b.severity]; }
+    else if (k === "confidence") { x = -a.confidence; y = -b.confidence; }
+    else if (k === "status") { x = ST[a.status]; y = ST[b.status]; }
+    else if (k === "dimension") { x = a.dimension; y = b.dimension; }
+    else if (k === "file") { x = a.where; y = b.where; }
+    else { x = a.n; y = b.n; }
+    if (x < y) return -1; if (x > y) return 1; return a.n - b.n;
+  }
+  function groupKey(f) {
+    if (state.group === "status") return f.status;
+    if (state.group === "severity") return f.severity;
+    if (state.group === "kind") return f.kind;
+    if (state.group === "comment") return f.cstate;
+    if (state.group === "test") return f.tverdict;
+    if (state.group === "folder") return f.folder;
+    if (state.group === "dimension") return f.dimension;
+    if (state.group === "order") return f.order_label || "Not in the suggested order";
+    return "";
+  }
+
+  function field(dl, label, value, cls) {
+    if (!value) return;
+    dl.appendChild(el("dt", { text: label }));
+    var dd = el("dd", cls ? { class: cls } : null);
+    if (typeof value === "string") dd.textContent = value; else dd.appendChild(value);
+    dl.appendChild(dd);
+  }
+  function card(f) {
+    var c = el("article", { class: "card", id: "f-" + f.n });
+    var box = el("input", { type: "checkbox", class: "tick", id: "tick-" + f.n, "aria-label": "Reviewed #" + f.n });
+    box.checked = !!state.ticks[f.id || f.n];
+    if (box.checked) c.classList.add("ticked");
+    box.addEventListener("change", function () { state.ticks[f.id || f.n] = box.checked; c.classList.toggle("ticked", box.checked); save(); });
+    var labels = el("div", { class: "labels" }, [pill("sev-" + f.severity, f.severity)]);
+    if (D.fix_pass || f.status !== "open") labels.appendChild(pill("st-" + f.status, f.status));
+    if (f.decision_needed && f.status === "open") labels.appendChild(pill("st-skipped", "your call"));
+    if (f.verdict === "partly") labels.appendChild(pill("st-skipped", "partly confirmed"));
+    if (f.documented_at && f.documented_at.length) labels.appendChild(pill("tag", "acknowledged"));
+    labels.appendChild(pill("tag", f.dimension));
+    if (f.kind) labels.appendChild(pill("tag", f.kind));
+    if (f.comment) labels.appendChild(pill("cm-" + f.comment.state, "comment " + f.comment.state + (f.comment.votes ? " " + f.comment.votes : "")));
+    if (f.test) labels.appendChild(pill("tag", "test: " + f.test.verdict));
+    if (f.merged && f.merged.length) labels.appendChild(pill("tag", "also #" + f.merged.join(", #")));
+    var title = el("h3", null, [el("span", { class: "num", text: "#" + f.n }), f.title]);
+    if (f.id) title.appendChild(el("code", { text: " " + f.id }));
+    c.appendChild(el("div", { class: "card-head" }, [box, el("div", { class: "title-line" }, [title, labels, el("div", { class: "where", text: f.where })])]));
+    var dl = el("dl", { class: "fields" });
+    field(dl, "Claim", f.claim);
+    if (f.not_holding && f.not_holding.length) field(dl, "Does not hold", f.not_holding.join(" / "));
+    if (f.documented_at && f.documented_at.length) field(dl, "Acknowledged at", f.documented_at.join(", "));
+    field(dl, "Impact", f.impact);
+    field(dl, "Proposed fix", f.fix, "fix");
+    field(dl, "Rationale", f.rationale);
+    if (f.alternatives && f.alternatives.length) {
+      var ul = el("ul", { class: "alts" });
+      f.alternatives.forEach(function (a) { ul.appendChild(el("li", null, [el("b", { text: a.option }), a.tradeoff ? " (" + a.tradeoff + ")" : ""])); });
+      field(dl, "Alternatives", ul);
+    }
+    c.appendChild(dl);
+    if (f.comment) {
+      var cmt = el("div", { class: "comment" }, [el("b", { text: "PR comment (" + f.comment.state + (f.comment.votes ? ", " + f.comment.votes + " checkers would post" : "") + ")" })]);
+      if (f.comment.where) cmt.appendChild(el("div", { class: "where", text: f.comment.where }));
+      if (f.comment.body) cmt.appendChild(el("div", { class: "body", text: f.comment.body }));
+      if (f.comment.url) cmt.appendChild(el("a", { href: f.comment.url, target: "_blank", rel: "noopener", text: f.comment.url }));
+      if (f.comment.problem) cmt.appendChild(el("div", { class: "muted", text: "Not postable: " + f.comment.problem }));
+      if (f.comment.note) cmt.appendChild(el("div", { class: "muted", text: f.comment.note }));
+      if (f.comment.skip_reasons.length) cmt.appendChild(el("div", { class: "muted", text: "Skip: " + f.comment.skip_reasons.join(" / ") }));
+      c.appendChild(cmt);
+    }
+    if (f.test && f.test.note) c.appendChild(el("div", { class: "decision" }, [el("b", { text: "Test: " + f.test.verdict + ". " }), f.test.note]));
+    if (f.decision || f.status_note || (f.status_files && f.status_files.length)) {
+      var dec = el("div", { class: "decision" });
+      if (f.decision) dec.appendChild(el("div", null, [el("b", { text: "Your call: " }), f.decision]));
+      if (f.status_note) dec.appendChild(el("div", null, [el("b", { text: "Fix pass: " }), f.status_note]));
+      if (f.status_files && f.status_files.length) dec.appendChild(el("div", { class: "where", text: f.status_files.join(", ") }));
+      c.appendChild(dec);
+    }
+    var det = el("details", null, [el("summary", { text: "Evidence and skeptic verdict (" + f.votes + ")" }), el("pre", { text: f.evidence || "" })]);
+    if (f.original_claim) det.appendChild(el("pre", { text: "Finder's claim: " + f.original_claim }));
+    (f.reasons || []).forEach(function (r) { det.appendChild(el("pre", { text: r })); });
+    c.appendChild(det);
+    return c;
+  }
+
+  function renderList() {
+    var list = document.getElementById("list"); list.textContent = "";
+    var shown = D.findings.filter(matches).sort(cmp);
+    document.getElementById("count").textContent = shown.length + " of " + D.findings.length + " shown, " +
+      D.findings.filter(function (f) { return state.ticks[f.id || f.n]; }).length + " ticked";
+    if (!shown.length) { list.appendChild(el("div", { class: "empty", text: "No finding matches these filters." })); return; }
+    if (state.group === "none") { shown.forEach(function (f) { list.appendChild(card(f)); }); return; }
+    var groups = [], seen = {};
+    shown.forEach(function (f) { var k = groupKey(f); if (!seen[k]) { seen[k] = []; groups.push(k); } seen[k].push(f); });
+    if (state.group === "severity") groups.sort(function (a, b) { return SEV[a] - SEV[b]; });
+    if (state.group === "status") groups.sort(function (a, b) { return ST[a] - ST[b]; });
+    if (state.group === "comment") groups.sort(function (a, b) { return CM[a] - CM[b]; });
+    if (state.group === "test") groups.sort(function (a, b) { return TV[a] - TV[b]; });
+    if (state.group === "kind") groups.sort(function (a, b) { return KINDS.indexOf(a) - KINDS.indexOf(b); });
+    if (state.group === "order") groups.sort(function (a, b) { return (orderIdx[a] === undefined ? 99 : orderIdx[a]) - (orderIdx[b] === undefined ? 99 : orderIdx[b]); });
+    groups.forEach(function (k) {
+      var g = el("div", { class: "group" }, [el("h3", { text: k + " (" + seen[k].length + ")" })]);
+      seen[k].forEach(function (f) { g.appendChild(card(f)); });
+      list.appendChild(g);
+    });
+  }
+
+  // suggested order
+  var orderIdx = {};
+  if (D.suggested_order && D.suggested_order.length) {
+    var o = document.getElementById("order"); o.hidden = false;
+    var box2 = el("div", { class: "callout" }, [el("h2", { text: "Suggested order" })]);
+    var ol = el("ol");
+    D.suggested_order.forEach(function (s, i) {
+      orderIdx[s.label] = i;
+      (s.ids || []).forEach(function (n) { if (byN[n] && !byN[n].order_label) byN[n].order_label = s.label; });
+      ol.appendChild(el("li", null, [el("b", { text: s.label + ": " }), idlist(s.ids || [])]));
+    });
+    box2.style.borderLeftColor = "var(--accent)";
+    box2.appendChild(ol); o.appendChild(box2);
+  }
+
+  // reference sections
+  function mdTable(md) {
+    var rows = String(md || "").split(/\r?\n/).filter(function (l) { return /^\s*\|/.test(l); });
+    if (rows.length < 2) return el("pre", { text: md || "" });
+    function cells(l) {
+      return l.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map(function (c) { return c.replace(/\\\|/g, "|").replace(/<br>/g, "\n").trim(); });
+    }
+    var t = el("table"), thead = el("thead"), tbody = el("tbody");
+    thead.appendChild(el("tr", null, cells(rows[0]).map(function (c) { return el("th", { text: c }); })));
+    rows.slice(2).forEach(function (r) { tbody.appendChild(el("tr", null, cells(r).map(function (c) { return el("td", { text: c }); }))); });
+    t.appendChild(thead); t.appendChild(tbody);
+    return el("div", { class: "tablebox" }, [t]);
+  }
+  var ref = document.getElementById("ref");
+  if (D.refuted && D.refuted.length) {
+    var rt = el("table"), rb = el("tbody");
+    rt.appendChild(el("thead", null, [el("tr", null, ["Finding", "Dimension", "File", "Why refuted", "Votes"].map(function (h) { return el("th", { text: h }); }))]));
+    D.refuted.forEach(function (r) { rb.appendChild(el("tr", null, [r.title, r.dimension, r.file, r.reason, r.votes].map(function (v) { return el("td", { text: v || "" }); }))); });
+    rt.appendChild(rb);
+    ref.appendChild(el("details", null, [el("summary", { text: "Refuted (" + D.refuted.length + ")" }), el("div", { class: "tablebox" }, [rt])]));
+  }
+  (D.tables || []).forEach(function (t) {
+    ref.appendChild(el("details", null, [el("summary", { text: "Traceability: " + t.dimension }), mdTable(t.table)]));
+  });
+  if (D.coverage && D.coverage.status) {
+    ref.appendChild(el("p", { text: "Coverage: " + D.coverage.status + "; duplicates removed: " + D.coverage.duplicates_removed + "; resolved verification outcomes: " + D.coverage.resolved + "; inconclusive: " + D.coverage.inconclusive }));
+  }
+  if (D.coverage && D.coverage.finite_limit) ref.appendChild(el("p", { text: "Discovery used a finite cap." }));
+  if (D.coverage && (D.coverage.pending_discovery || []).length) {
+    ref.appendChild(el("p", { text: "Continuation pending for " + D.coverage.pending_discovery.join(", ") }));
+  }
+  [["cap_excluded", "Findings beyond the cap"], ["suppressed", "Suppressed findings"],
+    ["below_confidence", "Below the discovery agreement bar"], ["design_questions", "Design questions"],
+    ["edge_cases", "Unverified edge cases"]].forEach(function (section) {
+    var items = D[section[0]] || [];
+    if (!items.length) return;
+    var detail = el("details", null, [el("summary", { text: section[1] + " (" + items.length + ")" })]);
+    items.forEach(function (f) {
+      detail.appendChild(el("p", { text: [f.title, f.file, f.claim || f.when || f.reason].filter(Boolean).join(" · ") }));
+    });
+    ref.appendChild(detail);
+  });
+  if (D.inconclusive && D.inconclusive.length) {
+    var inc = el("details", null, [el("summary", { text: "Inconclusive findings (not disproved)" })]);
+    D.inconclusive.forEach(function (f) { inc.appendChild(el("p", { text: f.title + " — " + f.file + ": " + f.votes })); });
+    ref.appendChild(inc);
+  }
+  if (D.notes && D.notes.length) {
+    var nd = el("details", null, [el("summary", { text: "What the review did not cover" })]);
+    D.notes.forEach(function (n) { nd.appendChild(el("pre", { text: n.dimension + "\n\n" + n.notes })); });
+    ref.appendChild(nd);
+  }
+  if (D.dimensions && D.dimensions.length) {
+    ref.appendChild(el("details", null, [el("summary", { text: "How this review ran" }),
+      el("pre", { text: "Dimensions: " + D.dimensions.join(", ") + (D.roles ? "\n\nRoles: " + D.roles : "") })]));
+  }
+
+  // controls
+  var q = document.getElementById("q"), sortSel = document.getElementById("sort"), groupSel = document.getElementById("group");
+  var sliceSel = document.getElementById("f-slice"), folderSel = document.getElementById("f-folder");
+  function fillSelect(sel, field) {
+    var vals = []; D.findings.forEach(function (f) { if (f[field] && vals.indexOf(f[field]) === -1) vals.push(f[field]); });
+    vals.sort().forEach(function (v) {
+      var k = D.findings.filter(function (f) { return f[field] === v; }).length;
+      sel.appendChild(el("option", { value: v, text: v + " (" + k + ")" }));
+    });
+  }
+  fillSelect(sliceSel, "dimension"); fillSelect(folderSel, "folder");
+  function syncSelects() { sliceSel.value = state.slice; folderSel.value = state.folder; }
+  sliceSel.addEventListener("change", function () { state.slice = sliceSel.value; renderList(); });
+  folderSel.addEventListener("change", function () { state.folder = folderSel.value; renderList(); });
+  if (!groupSel.querySelector('option[value="' + state.group + '"]')) state.group = "none";
+  if (!D.has_comments) groupSel.querySelector('option[value="comment"]').remove();
+  if (!D.has_verdicts) groupSel.querySelector('option[value="test"]').remove();
+  if (!groupSel.querySelector('option[value="' + state.group + '"]')) state.group = "none";
+  sortSel.value = state.sort; groupSel.value = state.group;
+  if (!(D.suggested_order && D.suggested_order.length)) groupSel.querySelector('option[value="order"]').remove();
+  q.addEventListener("input", function () { state.q = q.value; renderList(); });
+  sortSel.addEventListener("change", function () { state.sort = sortSel.value; save(); renderList(); });
+  groupSel.addEventListener("change", function () { state.group = groupSel.value; save(); renderList(); });
+  renderChips(); renderList();
+})();
+</script>

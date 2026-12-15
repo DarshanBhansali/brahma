@@ -1,0 +1,128 @@
+{
+  "version": 2,
+  "coverage_groups": ["intent_behavior", "interfaces", "state_data", "security_privacy", "verification", "operations", "architecture"],
+  "placeholders": ["{{REPO}}", "{{RANGE}}", "{{PATH}}", "{{DESIGN_DOCS}}"],
+  "notes": "Repo-specific facts (database version, pins, helper libraries, test branch) never live here; they arrive through the workflow's `context` argument. Prompts quote code only, never data rows.",
+  "dimensions": [
+    {
+      "key": "functional_correctness",
+      "coverage_groups": ["intent_behavior","state_data"],
+      "title": "FUNCTIONAL CORRECTNESS AND FAILURE PATHS",
+      "sources": ["Google eng-practices, What to look for in a code review: Functionality", "Anthropic Claude Code Review severity model (Important / Nit / Pre-existing)"],
+      "applies_when": {"always": true},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "Read every changed file in {{RANGE}}{{PATH}} and the code it calls or that calls it. Does the branch do what its commit messages and docs claim? Trace the unhappy paths: a signal or kill mid-run, a cancel while work is in flight, a second concurrent run of the same job, a dependency down at start and mid-run, missing or NULL inputs, a boolean or categorical target or key where a numeric one was assumed, boundary values (zero rows, one row, the maximum), time-ordered versus shuffled inputs, and retries that repeat side effects. For each, say what the code does and where it is wrong or unhandled. Report only defects with a file and line range; no style."
+    },
+    {
+      "key": "tests_verification",
+      "coverage_groups": ["verification"],
+      "title": "TESTS AND EVIDENCE",
+      "sources": ["Google eng-practices: Tests", "Anthropic Claude Code Review customize: evidence before posting"],
+      "applies_when": {"always": true},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "For every behaviour the branch adds or changes in {{RANGE}}{{PATH}}, find the test that would fail if it broke. Where tests live on a separate branch or as patch files, read those. Report: changed behaviour with no test; tests that cannot fail (assert on the fake, not the code; mocked through the very thing under test); tests whose fixtures no longer match the code; claims in docs or commit messages (\"passes\", \"verified on dev\") that have no recorded command and output behind them. Say what a minimal failing test would look like for each gap."
+    },
+    {
+      "key": "traceability",
+      "coverage_groups": ["intent_behavior","verification"],
+      "title": "DESIGN CONFORMANCE AND TRACEABILITY",
+      "sources": ["ISO/IEC/IEEE 29148 requirements traceability", "Scrum Guide: Definition of Done"],
+      "applies_when": {"always": true},
+      "wants_table": true,
+      "requires": "design_docs",
+      "prompt": "Design and acceptance sources: {{DESIGN_DOCS}}. For every requirement or acceptance item in them, find the code that implements it on {{RANGE}}{{PATH}} and the check that proves it (a test, a patch, a smoke script step, a documented manual step). Return the full traceability table as markdown in the 'table' field: Item | Code (file:lines) | Check (or NONE) | Status (covered / partial / gap). Findings are the gaps and partials, any item whose implementation contradicts the design, and anything shipped that no requirement asked for. If no design source is listed, work in light mode: build the table from the commit messages and README of the branch instead, and say so in notes."
+    },
+    {
+      "key": "data_secrets_hygiene",
+      "coverage_groups": ["security_privacy"],
+      "title": "PROTECTED DATA AND SECRETS HYGIENE",
+      "sources": ["PTAC Data Security Checklist", "NIST SP 800-122 (PII minimisation)", "NIST SP 800-53 AU family (audit record content)", "OWASP ASVS V14 Data Protection and V16 Security Logging", "repository CLAUDE.md logging rules"],
+      "applies_when": {"always": true},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "Trace every place on {{RANGE}}{{PATH}} where text leaves the process: log messages and structured fields, exceptions that reach a logger or a job table, experiment-tracker params, tags, metrics and artifacts, event or audit rows, emails, files written, console output. The logging helpers redact nothing, so the calling code must keep protected records (personal identifiers, rows, feature values, unique ids), SQL statements with bound values, table names combined with value predicates, and secrets (passwords, tokens, keys, connection strings) out of all of them. Flag a dataframe head or sample, a row in an exception, a SQL string with literals, a credential read into a logged config, or an artifact that embeds per-row data. Also flag data kept longer than the documented retention, and reads of secret files without a documented store. Quote the code, never the data."
+    },
+    {
+      "key": "security_injection_input",
+      "coverage_groups": ["security_privacy"],
+      "title": "INJECTION, INPUT HANDLING AND SECRETS IN CODE",
+      "sources": ["CWE Top 25 (2025)", "OWASP Code Review Guide v2", "OWASP ASVS V15 Secure Coding"],
+      "applies_when": {"always": true},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "On {{RANGE}}{{PATH}}, find: SQL built by string formatting or concatenation from caller input (identifiers without quote_ident or format %I, values without parameters); shell commands assembled from input or run with shell=True; file paths joined from input without normalisation; deserialisation of untrusted bytes (pickle, dill, yaml.load, marshal) and whether a hash or signature is checked first; hard-coded credentials, tokens or hostnames; input that is validated on one path but not another; error messages that echo input; a check, validator or parser that judges a security property (a permission, an isolation boundary, a signature, a policy) and passes when an input it reads is missing, empty, truncated or of the wrong type. For each, give the file and lines, the input source, and the smallest safe rewrite."
+    },
+    {
+      "key": "design_scope",
+      "coverage_groups": ["architecture","interfaces"],
+      "title": "DESIGN FIT AND SCOPE",
+      "sources": ["Google eng-practices: Design", "SmartBear/Cisco peer review study (review size)"],
+      "applies_when": {"always": true},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "Judge the shape of the change on {{RANGE}}{{PATH}} against the surrounding code: does new logic sit where its callers and its tests would look for it; does it duplicate a utility that already exists in the repo (search before claiming); does it add abstraction, configuration or generality that nothing on the branch uses; does it mix unrelated changes that should be separate branches; does it change a shared helper in a way that alters other callers. Report only defects with a file and line range and the concrete simpler alternative. No naming or formatting remarks."
+    },
+    {
+      "key": "sql_privilege",
+      "coverage_groups": ["security_privacy"],
+      "title": "SQL PRIVILEGE AND OBJECT SAFETY",
+      "sources": ["PostgreSQL CREATE FUNCTION: Writing SECURITY DEFINER Functions Safely", "CIS PostgreSQL Benchmark: user access and authorization"],
+      "applies_when": {"any_glob": ["**/*.sql"]},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "Read every SQL file on {{RANGE}}{{PATH}} and the functions they call. For each SECURITY DEFINER function: is search_path pinned (SET search_path = <schemas>, pg_temp); are objects schema-qualified; are REVOKE ALL FROM PUBLIC and GRANT EXECUTE issued in the same transaction as the CREATE; does the function check the caller (session_user, not current_user after SET ROLE) before acting on another role's objects; can a caller without ownership move, retire, cancel, write or read something that should be refused; is any ownership or role assumption documented but not enforced. For GRANT and REVOKE statements: least privilege, the standard grants helper used, no write grants left on production objects. Report the exact path a wrong caller would take."
+    },
+    {
+      "key": "schema_change_safety",
+      "coverage_groups": ["state_data","interfaces"],
+      "title": "SCHEMA CHANGE SAFETY AND LOCKING",
+      "sources": ["Flyway / Liquibase safe database change practice (destructive change detection, expand-contract)", "Google SRE: change control", "MPP database table distribution and locking documentation"],
+      "applies_when": {"any_glob": ["**/*ddl*.sql", "**/ddl/**", "**/*.sql"]},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "For DDL and data-changing SQL on {{RANGE}}{{PATH}}: list every destructive statement (DROP, TRUNCATE, DELETE or UPDATE without a key predicate, type narrowing, column removal) and whether a deploy or runbook step guards it against a live object; check dependency order (views after the tables they read, functions after the helpers they call, grants after objects); check that a rollback for each object exists or is stated as impossible; for a distributed (MPP) database, judge the distribution key (DISTRIBUTED BY) and partition keys against the join and filter columns actually used, and note that UPDATE and DELETE take table-level locks on a cluster without the global deadlock detector, so trace what a concurrent writer blocks on. Report the statement, the file and lines, and the consequence."
+    },
+    {
+      "key": "pipeline_semantics",
+      "coverage_groups": ["state_data","operations"],
+      "title": "PIPELINE SEMANTICS: IDEMPOTENCY, RERUNS, LINEAGE",
+      "sources": ["Data pipeline code review checklists (idempotent writes, explicit run dates, backfills)", "dbt: How to review an analytics pull request", "Google ML Test Score: infrastructure tests"],
+      "applies_when": {"any_glob": ["**/jobs/**", "**/etl/**", "**/pipeline*/**", "**/*.sql", "**/cron*", "**/*job*.py", "**/*score*.py", "**/*train*.py"]},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "For each job or SQL function on {{RANGE}}{{PATH}} that reads or writes data: can it be rerun for the same period without duplicating or losing rows (overwrite the partition, merge on a business key, or explicit guard); does it take the run date or period as an argument rather than 'now'; does a failure leave a partial write; is a backfill safe per partition; which downstream tables, views, dashboards or callers consume its output and did the change alter columns, types or semantics they rely on; does it depend on anything the scheduler passes rather than what the process can see for itself. Report the file and lines and the rerun scenario that goes wrong."
+    },
+    {
+      "key": "ml_rigor_reproducibility",
+      "coverage_groups": ["verification","state_data"],
+      "title": "ML RIGOR AND REPRODUCIBILITY",
+      "sources": ["Breck et al., The ML Test Score", "Sculley et al., Hidden Technical Debt in ML Systems", "Microsoft ISE ML model production checklist", "ML Reproducibility Checklist v2.0"],
+      "applies_when": {"any_glob": ["**/*model*/**", "**/*train*.py", "**/*score*.py", "**/*predict*.py", "**/ml*/**", "**/*.ipynb"]},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "On {{RANGE}}{{PATH}}: is every source of randomness seeded from a recorded value (and never a fixed constant where the project forbids it); are the dependency pins the code actually runs under declared and consistent; is the data version or snapshot recorded with the run; do training and scoring build features by the same code path and types (train/serve skew); are metrics computed on held-out data with the split recorded; is a baseline compared; are thresholds and class labels derived from data rather than hard-coded; are there dead experiment paths, undeclared consumers of model outputs, or glue code that re-implements a library function. Report the file and lines and what a second run would not reproduce."
+    },
+    {
+      "key": "operational_readiness",
+      "coverage_groups": ["operations"],
+      "title": "DEPLOY ORDER, ROLLBACK AND OPERATIONAL READINESS",
+      "sources": ["Google SRE Book, Launch Coordination Checklist", "systemd sandboxing and systemd-analyze security", "Flyway / Liquibase migration ordering"],
+      "applies_when": {"any_glob": ["**/deploy/**", "**/*.service", "**/*.timer", "**/*.sh", "**/cron*", "**/*.ini", "**/README.md", "**/runbook*"]},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "Read the deploy documents, scripts, units and cron examples on {{RANGE}}{{PATH}} and list the objects and files they install. Check: every file that must be deployed appears in a step and every step names an existing file; the order respects dependencies; a fresh install and a re-run on a live system are both covered; a rollback exists for each step or is stated as impossible; secrets come from a store or a 0600 EnvironmentFile, never the unit or the repo; systemd units set User=, Restart=, timeouts and the hardening options the host supports, and depend on units that exist; backups name their destination and what they contain; the scheduler or cron lines match the script arguments; anything that relies on a personal path, account or environment. Report the step, the file and lines, and what fails."
+    },
+    {
+      "key": "runtime_compat",
+      "coverage_groups": ["interfaces"],
+      "title": "RUNTIME COMPATIBILITY: LANGUAGE VERSION AND PINS",
+      "sources": ["Project pins file and runtime versions named in context", "PostgreSQL version documentation for the target release"],
+      "applies_when": {"any_glob": ["**/*.py", "**/*.sql"]},
+      "wants_table": false,
+      "requires": null,
+      "prompt": "Read the runtime versions and pins named in the context above (language version, database version, pinned libraries) and the pins file on the branch if one exists. On {{RANGE}}{{PATH}}, find syntax or standard-library use newer than the language version, library calls whose signature or behaviour differs in the pinned version (check the library source or changelog, not memory), SQL features newer than the database version, and estimator or model families named as supported that the code does not actually handle. Cite the file and lines and the version boundary each one crosses."
+    }
+  ]
+}
