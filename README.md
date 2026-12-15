@@ -276,7 +276,8 @@ domains to keep private:
 - git, and Python 3.9 or later. The scripts use the standard library only.
 - Developed on Windows with Git Bash; it hasn't been tested on macOS or Linux yet.
 
-Run the tests (no model calls): `python -I skills/brahma/scripts/run_evals.py`
+Run the tests (no model calls): `python -I skills/brahma/scripts/run_evals.py`. The review workflow
+checks also need `node`; without it they are skipped.
 
 ## License
 

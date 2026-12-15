@@ -1,5 +1,6 @@
 """comments.py (vetala comment check) and the page data it feeds: one numbering, votes, anchors, filters."""
 import json
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -56,6 +57,7 @@ class CommentsTest(unittest.TestCase):
         self.assertEqual(prepped, table)
         self.assertEqual(prepped["B-WRITE"], 2)  # slice s11 before s2, as the report numbers it
 
+    @unittest.skipUnless(shutil.which("node"), "node is not installed; the workflow checks need it")
     def test_workflow_orders_like_the_report(self):
         node = subprocess.run(["node", str(SKILL / "evals" / "unit" / "workflow_checks.cjs")], capture_output=True,
                               text=True)
