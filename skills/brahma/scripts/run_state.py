@@ -8,6 +8,17 @@ microdollars and seconds. Null limits are explicitly uncapped.
 observe-open registers a new observation task, readies it and dispatches it in a
 single transaction (one task per dispatch). amend-usage corrects the usage of the most recently settled
 attempt, only while no later attempt has started.
+
+approve records a newly approved requirements.md and plan.md (a phase detailed, a revision) for a run
+already under way: their bytes must match the given SHA-256, the recorded entry takes the new hashes
+and an approvals history line, the run moves to the new authority and input, and only the listed
+tasks (and their dependents) go stale; accepted and completed work is kept, so resume accepts the
+new bytes, and a new requirements.md becomes the run's contract, which verification checks. complete marks a planned milestone done on the build step's own evidence (its reviewer's
+verdict), only once its prerequisites are done and its reserved decisions answered; that is enough for the milestones that need it to start; final delivery still goes
+through accept. A task registered with "verification_only" (a phase checkpoint, its milestones as
+dependencies) goes straight to verifying once they are done, so bind, a verify attempt and accept apply;
+a checkpoint proved only by observation is completed with the recorded observation as evidence.
+checkout records the branch build was approved to work on, so resume follows it.
 """
 
 import argparse
@@ -146,6 +157,10 @@ def initialize(payload, repo):
     for key in ("contract", "authority", "input_id"):
         if not isinstance(payload[key], str) or not payload[key].strip():
             raise ValueError(key + " identity required")
+    notes = payload.get("notes", {})
+    if not isinstance(notes, dict) or any(not isinstance(k, str) or not isinstance(v, (str, bool, int)) or isinstance(v, float)
+                                          for k, v in notes.items()):
+        raise ValueError("notes are a flat object of text, true/false or whole-number values")
     entry = payload.get("entry")
     if entry is not None:
         allowed_modes = ("plan", "build", "review", "change", "fix", "research", "learn", "consolidate")
@@ -166,7 +181,7 @@ def initialize(payload, repo):
         "input_id": payload["input_id"], "started": time.time(),
         "limits": limits, "per_call": per_call, "reserve": reserve, "concurrency": concurrency,
         "retry_limits": retry_limits, "diagnosis_after": diagnosis_after, "tasks": {}, "attempts": {},
-        "checkpoints": {}, "entry": entry,
+        "checkpoints": {}, "entry": entry, "notes": notes,
         "spent": dict.fromkeys(RESOURCES, 0), "accounting_unavailable": [],
         "interventions": 0, "cancelled": False, "budget_exhausted": False,
     }
@@ -186,10 +201,13 @@ def register(state, payload, repo):
         raise ValueError("requirements, checks and existing dependencies required")
     for path in paths:
         safe_path(repo, path)
+    verification_only = payload.get("verification_only", False)
+    if not isinstance(verification_only, bool) or (verification_only and paths):
+        raise ValueError("a verification-only task (a phase checkpoint) writes no paths")
     tasks[task_id] = {
         "dependencies": dependencies, "requirements": requirements, "checks": checks,
         "paths": paths, "reserved_decisions": decisions, "decisions": {},
-        "status": "planned", "attempts": [], "last_result": None,
+        "status": "planned", "attempts": [], "last_result": None, "verification_only": verification_only,
     }
 
 
@@ -197,12 +215,13 @@ def ready(state, payload):
     task = state["tasks"][payload["task_id"]]
     if task["status"] not in ("planned", "ready", "blocked", "failed", "stale"):
         raise ValueError("task cannot be readied")
-    if any(state["tasks"][dep]["status"] != "accepted" for dep in task["dependencies"]):
+    if any(state["tasks"][dep]["status"] not in ("accepted", "done") for dep in task["dependencies"]):
         task["status"] = "blocked"
-        task["reason"] = "dependency not accepted"
+        task["reason"] = "dependency not done"
         return
     missing = set(task["reserved_decisions"]) - set(task["decisions"])
-    task["status"] = "blocked" if missing else "ready"
+    # A phase checkpoint has nothing to implement: once its milestones are done it waits for verification.
+    task["status"] = "blocked" if missing else ("verifying" if task.get("verification_only") else "ready")
     task["reason"] = "reserved decisions: " + ", ".join(sorted(missing)) if missing else None
 
 
@@ -478,6 +497,76 @@ def accept(state, payload, repo):
     task["status"], task["evidence"] = "accepted", last["artifacts"]
 
 
+def approve(state, payload, repo):
+    entry = state.get("entry")
+    if not entry:
+        raise ValueError("approve requires a recorded entrypoint")
+    for key in ("authority", "input_id"):
+        if not isinstance(payload.get(key), str) or not payload[key].strip():
+            raise ValueError(key + " identity required")
+    artifacts = payload.get("artifacts") or {}
+    if not artifacts or set(artifacts) - {"requirements", "plan"}:
+        raise ValueError("approve names requirements and/or plan")
+    for key, item in artifacts.items():
+        if digest(private_path(repo, item["path"]).read_bytes()) != item["sha256"]:
+            raise ValueError(key + " bytes do not match the approved SHA-256")
+    stale = unique_strings(payload.get("stale", []), "stale tasks")
+    if not set(stale).issubset(state["tasks"]):
+        raise ValueError("stale tasks must be registered tasks")
+    for key, item in artifacts.items():
+        entry[key] = {"path": item["path"], "sha256": item["sha256"]}
+    entry.setdefault("approvals", []).append({
+        "at": datetime.now(timezone.utc).isoformat(), "authority": payload["authority"],
+        "input_id": payload["input_id"], **{key: item["sha256"] for key, item in artifacts.items()}})
+    if stale:
+        invalidate(state, {"tasks": stale, "input_id": payload["input_id"], "authority": payload["authority"]})
+    state["input_id"], state["authority"] = payload["input_id"], payload["authority"]
+    if "requirements" in artifacts:
+        # The contract is the approved requirements' bytes; verification compares the captured
+        # requirements.md against it, so a revised spec must move it too.
+        state["contract"] = artifacts["requirements"]["sha256"]
+
+
+def checkout(state, payload, repo):
+    """Record the branch build was approved to work on, so resume follows the build, not planning."""
+    entry = state.get("entry")
+    branch = payload.get("branch")
+    if not entry or payload.get("authority") != state["authority"]:
+        raise ValueError("checkout requires a recorded entrypoint and current authority")
+    if not isinstance(branch, str) or not branch.strip():
+        raise ValueError("checkout requires the branch name")
+    from snapshot import git
+
+    if git(repo, "rev-parse", "--abbrev-ref", "HEAD") != branch:
+        raise ValueError("the repository is not on " + branch)
+    if any(a["status"] == "running" for a in state["attempts"].values()):
+        raise ValueError("settle running attempts before changing branch")
+    entry.setdefault("checkouts", []).append({"from": entry["branch"], "to": branch,
+                                              "at": datetime.now(timezone.utc).isoformat()})
+    entry["branch"] = branch
+
+
+def complete(state, payload):
+    task = state["tasks"][payload["task_id"]]
+    if payload.get("authority") != state["authority"]:
+        raise ValueError("complete requires current authority")
+    if task["status"] in ("accepted", "done", "stale", "cancelled"):
+        raise ValueError("task cannot be completed from " + task["status"])
+    if any(state["attempts"][a]["status"] == "running" for a in task["attempts"]):
+        raise ValueError("settle the task's running attempts first")
+    waiting = [dep for dep in task["dependencies"] if state["tasks"][dep]["status"] not in ("accepted", "done")]
+    if waiting:
+        raise ValueError("prerequisites not done: " + ", ".join(waiting))
+    missing = set(task["reserved_decisions"]) - set(task["decisions"])
+    if missing:
+        raise ValueError("reserved decisions unanswered: " + ", ".join(sorted(missing)))
+    evidence = payload.get("evidence")
+    if not isinstance(evidence, str) or not evidence.strip():
+        raise ValueError("complete requires the step's evidence")
+    task["status"] = "done"
+    task["completion"] = {"evidence": evidence, "at": datetime.now(timezone.utc).isoformat()}
+
+
 def invalidate(state, payload):
     changed = set(unique_strings(payload["tasks"], "changed tasks"))
     if not changed or not changed.issubset(state["tasks"]):
@@ -578,6 +667,12 @@ def mutate(state, operation, payload, repo):
         accept(state, payload, repo)
     elif operation == "invalidate":
         invalidate(state, payload)
+    elif operation == "approve":
+        approve(state, payload, repo)
+    elif operation == "complete":
+        complete(state, payload)
+    elif operation == "checkout":
+        checkout(state, payload, repo)
     elif operation == "cancel":
         state["cancelled"] = True
         for attempt in outstanding(state):
@@ -640,7 +735,7 @@ def main(argv=None):
     parser.add_argument("operation", choices=("init", "status", "resume", "task", "decision", "ready", "bind",
                                               "dispatch", "settle", "recover", "diagnosis", "accept",
                                               "invalidate", "cancel", "checkpoint", "check-checkpoint", "scope",
-                                              "observe-open", "amend-usage"))
+                                              "observe-open", "amend-usage", "approve", "complete", "checkout"))
     parser.add_argument("--repo", required=True)
     parser.add_argument("--state", required=True)
     parser.add_argument("--revision", type=int)

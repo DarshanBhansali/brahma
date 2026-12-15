@@ -53,12 +53,12 @@ MODES = [
         ('A', 'Settle the decision', 'stop when no answer could change it'),
     ], 'research.md', [(5, 2)]),
     ('plan', '/drishti', 'turn an idea into checks you approved', [
-        ('A', 'A scout maps the code', 'more under deep, three in change mode'),
+        ('A', 'A scout maps the code', 'and sizes the plan to the ask'),
         ('Y', 'Interview rounds', 'until nothing is guessed'),
         ('A', 'Blind critic', 'attacks the draft without your context'),
         ('Y', 'Settle every design choice', 'options with a recommendation'),
         ('A', 'Analyze gate', 'conflicts, gaps and stale claims'),
-        ('Y', 'Approve each milestone', 'the plan is accepted one part at a time'),
+        ('Y', 'Approve phase by phase', 'outline once, then each phase in detail'),
     ], 'requirements.md · plan.md', []),
     ('build', '/nirmana', 'one reviewed step at a time', [
         ('A', 'Failing test first', 'then the smallest change that passes'),

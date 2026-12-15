@@ -44,11 +44,41 @@ A researcher marks a source `verified: true` only when the captured record match
 [↑ back to the diagram](../README.md)
 
 <a id="plan"></a>
-## 2 · Plan (`/drishti`): work in progress
+## 2 · Plan (`/drishti`)
 
-<a id="plan-1"></a><a id="plan-2"></a><a id="plan-3"></a><a id="plan-4"></a><a id="plan-5"></a><a id="plan-6"></a>
+Use it to turn an idea into requirements and a plan you approved, starting from a sentence, an issue number or a document (`.md`, `.docx`, `.pdf`); for a change to existing code, `change` mode follows the same steps with the additions noted below.
 
-Not in this release yet. Research is the first mode published; this one follows.
+<a id="plan-1"></a>
+### 1. A scout maps the code
+
+The main session reads the living spec, `.claude/specs/CURRENT.md`, as the current state when it exists. Scouts (1, Explore agent, `sonnet`, `medium`) then return paths to the related code, SQL, deploy files, docs and tests, and the main session reads the main files itself. In `change` mode, three scouts map callers and tests; SQL, grants and deploy; and docs, into one table of what relies on the changed symbols. It then proposes how big the plan should be, with its reason: no plan (a one-sentence change, made directly), a short plan (one phase) or a phased plan (several parts, several deliverables or a hand-off to a person); risky work gets at least a short plan. If no `research.md` exists, it then offers to run research first.
+
+<a id="plan-2"></a>
+### 2. Interview rounds
+
+The main session interviews you in rounds of at most four questions, each with what was found, options and a recommendation, skipping anything that scouting, research, `decisions.md` or steering already answers. It stops when every section of `requirements.md` has an answer or an explicit "unknown"; two or three rounds is usual. It then fills `requirements.md`: each check gets a number and a short name, and anything you did not say is tagged `[ASSUMPTION]`. `change` mode adds two round-1 questions (which callers may change, and whether the current behaviour is right) and a Current → New behaviour table.
+
+<a id="plan-3"></a>
+### 3. Blind critic
+
+A critic who has not seen the conversation (skeptic role: `opus`, `high`) attacks the draft; defects and missing items are fixed or rebutted in one line, and objections that are design decisions go to you. A fresh critic runs again while a high-severity objection was raised, at most `caps.critic_rounds` rounds (default 2). You then accept or reject each `[ASSUMPTION]`, see "What the critic changed", and decide whether to plan from these requirements. A critic attacks the plan the same way later.
+
+<a id="plan-4"></a>
+### 4. Settle every design choice
+
+Before any plan is drafted, the main session lists every choice the build would otherwise make on its own: interfaces, data structures, where code lives, library against own code, error policy, defaults, test approach, rollout order. Each is asked with two or three options, what each costs and rules out, and a recommendation, and your answers go into `requirements.md` under "Design decisions". For a user-facing page or UI, you approve a mockup of one screen before this. The plan is then drafted from the plan template: phases, each with a goal and a checkpoint; milestones in every phase, each with a stable ID (`P1-M3`), an outcome you can observe, what it needs and the checks it serves; and steps for the first phase only, since later phases are detailed when they are reached. The plan says what and in which order, never how: no code or file paths. A checker (no model) must pass before anyone reads it: no reused or renumbered IDs, no broken or circular dependencies, no code or paths. It also works out which milestones can run together and draws the plan as `plan.svg`.
+
+<a id="plan-5"></a>
+### 5. Analyze gate
+
+After the critic pass on the plan, one fresh agent (skeptic role: `opus`, `high`) reads the requirements, plan, steering and living spec together. It returns conflicts, gaps, ambiguities, stale claims against the living spec, and order problems that no single-artifact critic sees. Each issue is fixed where it starts; a fix that changes meaning is your call. The gate reruns at most `caps.analyze_rounds` times (default 2), and issues still open go to you at the next step.
+
+<a id="plan-6"></a>
+### 6. Approve phase by phase
+
+You see the drawing and the phases, and approve the outline once: the phases, their order and every phase's milestones, changing, dropping or deferring any. Then you approve the detailed phase's milestones and steps; a change that affects a later phase is said before that phase comes up again. Before the final yes the main session runs a consistency check (no agents) that every check is served by a milestone and settles any gap with you; the final yes is then given on the exact files, whose hashes are recorded. It fills `progress.md` with what can start: the first wave, less anything an open question blocks. When a phase passes its checkpoint, `/drishti <slug>` details the next one the same way, after asking whether what the finished phase taught changes it.
+
+**Output:** `.claude/specs/<slug>/requirements.md`, `plan.md`, `plan.html`, `plan.svg` and `progress.md`. The plan is published as a private artifact when the host has them: the drawing, every milestone with its status and steps, and what can start now. It is republished, under the same link, whenever the plan changes; otherwise you get the local paths. Build mode is not released yet: the detailed phase's steps are what you, or an agent you direct, build from, keeping `progress.md` current.
 
 [↑ back to the diagram](../README.md)
 

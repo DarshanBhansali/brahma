@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.0 (2026-12-15)
+
+Plan and change modes (`/drishti`, `/brahma plan`, `/brahma change`).
+
+- A scout maps the related code and proposes a plan size: no plan, a short
+  plan or a phased plan. Change mode also maps callers, tests, SQL and deploy
+  entries, and keeps a Current to New behaviour table.
+- An interview in short rounds fills `requirements.md` with numbered checks;
+  inferences stay `[ASSUMPTION]` until you accept them. A critic who never
+  saw the conversation attacks the requirements and the plan
+  (`assets/critic_brief.md`), and an analyze gate reads them together
+  (`assets/analyze_brief.md`). Risky work names the specialist who accepts
+  it (`assets/specialists.json`).
+- Plans follow `assets/plan_template.md`: phases of milestones with stable
+  IDs (`P1-M3`), outcomes, needs, optional sizes and the checks each serves.
+  Every phase is outlined and only the next one is detailed into steps; no
+  code or file paths. Retired IDs are never reused.
+- `scripts/plan_check.py` (standard library, no model) must pass before
+  anyone reads a plan: IDs, dependencies, checkpoints, coverage of every
+  check, and the no-code rule. It works out the waves and draws the plan as
+  `plan.svg` and a roadmap page, `plan.html`, published as a private artifact
+  where the host supports it and republished as the plan changes.
+- Approval is phase by phase, with a final yes on the exact files; their
+  hashes are recorded in the run record (`run_state.py approve`, `complete`,
+  run notes).
+- Build mode is not released yet: the detailed phase's steps are what you,
+  or an agent you direct, build from.
+
 ## 1.0.2 (2026-12-09)
 
 Fix from a trial on Vertex AI.

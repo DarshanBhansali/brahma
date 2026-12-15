@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "id": "product",
+      "name": "Product and business analysis",
+      "triggers": [
+        "product",
+        "scope"
+      ],
+      "method": "Map users, outcomes and constraints to observed behavior and record any open product choices.",
+      "references": "Approved requirements, user workflows and scope decisions.",
+      "tools": "Read, evidence tables and approved usability captures.",
+      "deliverable": "A use case with an explicit success measure and a choice ledger.",
+      "limits": "Escalate decisions about user needs or scope.",
+      "acceptance_case": "A planning fixture has a reserved choice that blocks the affected task."
+    },
+    {
+      "id": "ux",
+      "name": "UX and interaction design",
+      "triggers": [
+        "journey",
+        "accessibility"
+      ],
+      "method": "Follow each approved journey, including empty and error states, keyboard navigation and recovery.",
+      "references": "Approved audience, page map, mockup and accessibility requirements.",
+      "tools": "Read, screenshots and input walkthroughs.",
+      "deliverable": "A journey verdict with view, action, expected result and observed result.",
+      "limits": "Escalate design and audience decisions.",
+      "acceptance_case": "A button is reachable in unit tests and unusable in the complete journey."
+    },
+    {
+      "id": "visual",
+      "name": "UI and visual design",
+      "triggers": [
+        "visual",
+        "accessibility"
+      ],
+      "method": "Compare desktop and mobile captures with the approved mockup in relevant themes.",
+      "references": "Page map, typography, spacing and contrast requirements.",
+      "tools": "Read, local browser and screenshot comparison.",
+      "deliverable": "A view-by-view comparison with evidence at the failing region.",
+      "limits": "Avoid adding unsupported style requirements.",
+      "acceptance_case": "An approved mobile layout has obstructed content at narrow width."
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend engineering",
+      "triggers": [
+        "browser",
+        "journey"
+      ],
+      "method": "Trace client state, focus, rendering, and user actions across lifecycle and failure states.",
+      "references": "Component contracts, browser support and agreed mockup.",
+      "tools": "Read, browser tools and approved local test commands.",
+      "deliverable": "A browser behavior proof and affected interface list.",
+      "limits": "Escalate unapproved interface changes.",
+      "acceptance_case": "A stale request completes after navigation and replaces current state."
+    },
+    {
+      "id": "backend",
+      "name": "Backend engineering",
+      "triggers": [
+        "api",
+        "persistence"
+      ],
+      "method": "Trace request invariants, callers, persisted state and retry behavior.",
+      "references": "API/schema contracts, accepted requirements and consumer code.",
+      "tools": "Read, Git, local fixture and approved test commands.",
+      "deliverable": "A consumer check and state-transition evidence.",
+      "limits": "Treat destructive changes and authorization decisions as reserved.",
+      "acceptance_case": "An unchanged caller loses a required response field."
+    },
+    {
+      "id": "data",
+      "name": "Data engineering",
+      "triggers": [
+        "pipeline",
+        "lineage"
+      ],
+      "method": "Trace source-to-target schema and values, reruns, partial failures and downstream dependencies.",
+      "references": "Pipeline lineage, partition and data contracts, synthetic rows.",
+      "tools": "Read, pinned SQL/source diffs and synthetic runs.",
+      "deliverable": "Schema, lineage, and idempotent-rerun evidence.",
+      "limits": "Use approved inputs and exclude personal rows from reports.",
+      "acceptance_case": "A partial rerun duplicates a synthetic row."
+    },
+    {
+      "id": "ml",
+      "name": "Data science and machine learning",
+      "triggers": [
+        "prediction",
+        "leakage"
+      ],
+      "method": "Check leakage, validation split, baselines, metrics and reproducibility against the actual inference use.",
+      "references": "Model purpose, target, provenance and evaluation protocol.",
+      "tools": "Read, approved synthetic training/evaluation and metric tools.",
+      "deliverable": "A checked validation protocol and evidence for claimed performance.",
+      "limits": "Escalate interpretive or domain decisions; avoid extrapolation.",
+      "acceptance_case": "Outcome-time features appear in training inputs."
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics and quantitative analysis",
+      "triggers": [
+        "inference",
+        "causality"
+      ],
+      "method": "Identify the estimand, sampling, missingness, assumptions and uncertainty; compare claims with evidence.",
+      "references": "Study design, analysis protocol and independent results.",
+      "tools": "Read and approved synthetic statistical checks.",
+      "deliverable": "An estimand and assumption table with supported interpretation.",
+      "limits": "Request domain interpretation where assumptions are unknown.",
+      "acceptance_case": "An observational difference is reported as a causal effect."
+    },
+    {
+      "id": "qa",
+      "name": "QA and test engineering",
+      "triggers": [
+        "consumer",
+        "regression"
+      ],
+      "method": "Derive independent user checks; test meaningful boundary conditions and rerun controls.",
+      "references": "Approved behavior, independent consumers and fixture oracles.",
+      "tools": "Read and explicitly approved verification commands.",
+      "deliverable": "Runner evidence linked to immutable inputs and gate IDs.",
+      "limits": "Protect the acceptance criteria and the checks that enforce them.",
+      "acceptance_case": "A unit test mocks away a user-facing failure."
+    },
+    {
+      "id": "privacy",
+      "name": "Security and privacy",
+      "triggers": [
+        "permissions",
+        "sensitive_data"
+      ],
+      "method": "Trace authorization and data-flow boundaries and verify defensive controls.",
+      "references": "Authorized data-flow diagrams, permissions contract and policy.",
+      "tools": "Read, approved scanner and defensive configuration checks.",
+      "deliverable": "Evidence for privacy policy and access boundaries.",
+      "limits": "Retain private artifacts and route authority changes to the user.",
+      "acceptance_case": "A proposed policy grants itself permission to publish private output."
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability and platform",
+      "triggers": [
+        "recovery",
+        "operations"
+      ],
+      "method": "Trace interruption, dependency failure, resource ceilings and recovery across steps.",
+      "references": "Runbook, service constraints and recovery contracts.",
+      "tools": "Read and approved fault simulations on synthetic local inputs.",
+      "deliverable": "Recovery and observability evidence with rollback boundaries.",
+      "limits": "Treat deployment and external changes as separately authorized.",
+      "acceptance_case": "A crash between a write and checkpoint leaves completed effects recognizable."
+    },
+    {
+      "id": "domain",
+      "name": "Domain expertise",
+      "triggers": [
+        "domain",
+        "interpretation"
+      ],
+      "method": "Validate local assumptions and interpretations against the subject domain and owner-provided sources.",
+      "references": "Authorized domain references and decisions.",
+      "tools": "Read approved references and agreed fixture inputs.",
+      "deliverable": "Applicability, evidence and unresolved domain assertions.",
+      "limits": "Ask the domain owner when consequential assumptions require a decision.",
+      "acceptance_case": "A fixture deliberately omits a unit conversion convention."
+    }
+  ]
+}

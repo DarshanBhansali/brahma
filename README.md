@@ -4,11 +4,11 @@
 researching prior art, writing the spec, building it step by step, reviewing the branch, fixing
 what's found, and learning from every run.
 
-> **This release ships research mode (`/sanjaya`).** Plan, build, review, fix and learn are a work in
-> progress; their sections below are placeholders for now.
+> **This release ships research (`/sanjaya`) and plan (`/drishti`).** Build, review, fix and learn are a
+> work in progress; their sections below are placeholders for now.
 
 <p align="center"><a href="docs/steps.md"><img alt="The brahma loop: a lotus with six petals around brahma (research, plan, build, review, fix and learn), each leading to its steps, who does them, and what it produces" src="docs/brahma-loop.svg" width="100%"></a><br>
-<sub>Click the diagram for every step in detail. Research is ready; the other petals are a work in progress.</sub></p>
+<sub>Click the diagram for every step in detail. Research and plan are ready; the other petals are a work in progress.</sub></p>
 
 ## Why brahma research
 
@@ -124,17 +124,39 @@ Settle a technical decision before you design, with evidence from papers, the we
 is, the runner-up, the strongest case against it, what would change it and the scope, scale and
 timeline it holds for; then a **plan of action**: the open decisions you answer first, a gate that
 must pass before anything is built on it (and what happens if it fails), the steps in order with how
-you'll know each is done and a rough size, and what is deliberately not being done. Then the evidence by crux and the comparison of options. (Plan mode, which will take those steps
-as its draft milestones and refresh stale research, is a work in progress.) `research_recheck.py`
+you'll know each is done and a rough size, and what is deliberately not being done. Then the evidence by crux and the comparison of options. Plan mode takes those steps as its draft milestones and offers to refresh stale research. `research_recheck.py`
 can run on a schedule you choose: it reports when the research's fast-moving facts pass their
 valid-until date and any new security advisories against an adopted package, or against the
 runner-up and the packages whose ideas you borrow.
 
 **Details:** [every research step](docs/steps.md#research)
 
-## Plan and change: `/drishti`: work in progress
+## Plan and change: `/drishti`
 
-Turn an idea, an issue or a document into a spec with numbered checks, and a plan you approve milestone by milestone.
+Turn an idea, an issue or a document into a spec with numbered checks, and a plan sized to the work.
+
+```text
+/drishti add retries with back-off to the nightly export
+/drishti change make the writer stop after three attempts
+```
+
+A scout maps the related code (in change mode, also its callers, tests, SQL and deploy entries) and
+proposes a size: no plan for a one-sentence change, a short plan, or a phased plan. You are
+interviewed in short rounds until every part of `requirements.md` is answered; a critic who never saw
+the conversation attacks the draft, and every design choice comes to you with options and a
+recommendation. The plan is phases of milestones with stable IDs (`P1-M3`), each with an outcome you
+can observe, what it needs and the checks it serves. Every phase is outlined; only the next one is
+detailed into steps. It says what and in which order, never how. A checker with no model must pass
+before anyone reads it (no reused IDs, no broken or circular dependencies, no code or paths, every
+check covered), then a critic and an analyze gate read it, and you approve the outline once and each
+phase as it is detailed, with a final yes on the exact files.
+
+**Output:** `.claude/specs/<slug>/requirements.md`, `plan.md` and `progress.md`, plus a page with the
+plan drawn as a roadmap (`plan.html`, `plan.svg`), published as a private artifact where the host
+supports it and republished as the plan changes. Build mode is not released yet: the detailed phase's
+steps are what you, or an agent you direct, build from.
+
+**Details:** [every plan step](docs/steps.md#plan)
 
 ## Build: `/nirmana`: work in progress
 

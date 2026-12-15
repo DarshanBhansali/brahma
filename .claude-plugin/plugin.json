@@ -1,7 +1,7 @@
 {
   "name": "brahma",
-  "version": "1.0.2",
-  "description": "Research harness for Claude Code: settle a technical decision before you design, with options, cruxes and evidence from papers, the web and real code, every claim checked against what was fetched. Plan, build, review, fix and learn modes are a work in progress.",
+  "version": "1.1.0",
+  "description": "Research and planning harness for Claude Code: settle a technical decision before you design, with options, cruxes and evidence from papers, the web and real code, every claim checked against what was fetched; then turn the work into requirements with numbered checks and a phased plan sized to it, approved phase by phase. Build, review, fix and learn modes are a work in progress.",
   "author": {
     "name": "Darshan Bhansali"
   },
