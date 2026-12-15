@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.1 (2026-12-15)
+
+- `scripts/plan_check.py` no longer rejects the Coverage table it wrote: the
+  check for code, file paths and calls in plan prose skips the Coverage
+  section, whose Proof column copies each check's proof from
+  `requirements.md`. The table's own checks are unchanged.
+- The user guide says you confirm each phase checkpoint before the next
+  phase is detailed.
+- The unit tests stop at the start if the temp folder resolves inside the
+  repo.
+- Two open lessons in `memory/lessons.md`: rerun `plan_check.py --write`
+  after any plan edit, and ask about token caps before the first review
+  dispatch on a host that can't enforce them.
+
 ## 1.1.0 (2026-12-15)
 
 Plan and change modes (`/drishti`, `/brahma plan`, `/brahma change`).
