@@ -101,6 +101,11 @@ class ReviewInputsTest(unittest.TestCase):
         local.write_text("[]")
         with self.assertRaises(ValueError):
             config_io.load(base, local)
+        local.write_text("  \n")  # an empty overlay is no overlay
+        self.assertEqual(config_io.load(base, local)["library_sources"], {"a": "x"})
+        local.write_text("{")
+        with self.assertRaisesRegex(ValueError, "local config"):
+            config_io.load(base, local)
 
     def test_skill_ships_no_personal_settings(self):
         config = json.loads((SKILL / "assets/config.json").read_text(encoding="utf-8"))

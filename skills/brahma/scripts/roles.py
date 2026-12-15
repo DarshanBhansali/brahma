@@ -227,7 +227,8 @@ def main(argv=None):
         return 2
     except ValueError as exc:
         print(
-            "roles.py: config %s is not valid JSON: %s" % (config_path.as_posix(), exc),
+            "roles.py: %s" % exc if str(exc).startswith("local config")
+            else "roles.py: config %s is not valid JSON: %s" % (config_path.as_posix(), exc),
             file=sys.stderr,
         )
         return 2
