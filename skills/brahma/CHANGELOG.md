@@ -39,7 +39,15 @@ Review mode (`/vetala`, `/brahma review`).
   replaces `--cap`, `--discovery` and `--verification`.
 - Tests: review unit tests (render, inputs, scan, slice, suppress, context
   pack, comments) and `evals/unit/workflow_checks.cjs` for both workflows
-  (needs `node`).
+  (needs `node`; skipped without it).
+- Fixes from a trial review of a private 81-file, 15,000-line pull request:
+  `snapshot.py` reads blobs with one `git cat-file --batch` (pinning a
+  4,758-file repository went from over fifteen minutes to fifteen seconds);
+  an empty local config overlay counts as none, and a bad one is named in
+  the error; the workflow records its roles, so the report's Roles section
+  is filled; `comments.py merge` reads the saved Workflow output and fails
+  when no verdict matches instead of writing an empty file; review step 3
+  spells out `authority.json`.
 
 ## 1.1.1 (2026-12-15)
 
