@@ -61,6 +61,24 @@ def tree(repo, ref):
     return output
 
 
+def blobs(repo, oids):
+    """Read many blobs with one `git cat-file --batch`, not one process per file."""
+    wanted = sorted(set(oids))
+    if not wanted:
+        return {}
+    out = git_bytes(repo, "cat-file", "--batch", data="".join(oid + "\n" for oid in wanted).encode("ascii"))
+    found, pos = {}, 0
+    for oid in wanted:
+        end = out.index(b"\n", pos)
+        header = out[pos:end].decode("ascii").split()
+        if len(header) != 3 or header[1] != "blob" or header[0] != oid:
+            raise RuntimeError("git cat-file --batch: unexpected entry for %s" % oid)
+        size = int(header[2])
+        found[oid] = out[end + 1:end + 1 + size]
+        pos = end + 1 + size + 1
+    return found
+
+
 def changed_paths(repo, base, head):
     return sorted(set(entries(git_bytes(repo, "diff", "--name-only", "--no-renames", "-z", base, head))))
 
@@ -161,15 +179,17 @@ def planned_files(repo, head, captured, changed=()):
     """Files to materialize, and unchanged files left out because screening blocks them."""
     base = tree(repo, head)
     files, screened_out = {}, []
+    for name in base.keys() - captured.keys():
+        mode, kind, _ = base[name]
+        if kind != "blob" or mode not in ("100644", "100755"):
+            raise ValueError("linked or submodule inputs are unavailable for private materialization")
+    contents = blobs(repo, [base[name][2] for name in base.keys() - captured.keys()])
     for name in sorted(base.keys() | captured.keys()):
         if name in captured:
             if captured[name] is not None:
                 files[name] = captured[name][1]
             continue
-        mode, kind, oid = base[name]
-        if kind != "blob" or mode not in ("100644", "100755"):
-            raise ValueError("linked or submodule inputs are unavailable for private materialization")
-        data = git_bytes(repo, "cat-file", "blob", oid)
+        data = contents[base[name][2]]
         try:
             screen(name, data)
         except ValueError:

@@ -1,5 +1,54 @@
 # Changelog
 
+## 1.2.0 (2026-12-15)
+
+Review mode (`/vetala`, `/brahma review`).
+
+- Scope and pin: the base and head commits are pinned (uncommitted work as a
+  `scripts/snapshot.py` commit no branch points to); `scripts/scope.py`
+  classifies the diff, suggests a preset by size and picks the applicable
+  entries of the review checklist (`assets/dimensions.json`); the
+  deterministic scanner (`scripts/scan.py`) runs before any model. A pushed
+  pull request with CI uses its CI results; an unpushed branch gets
+  `scripts/lint_changed.py`. A pull request's test suite is never run.
+- Slices: `scripts/slice.py` splits the change along its folders, every
+  changed file in exactly one slice (the coverage ledger), each with the
+  changed files it is most linked to as context; `scripts/context_pack.py`
+  maps changed Python symbols to their callers.
+- `assets/review.workflow.js`: one comprehensive finder pass per slice
+  (`--passes N`), findings at one place merged and kept with how many passes
+  raised them, and a grounding check per finding (a cheap checker, then a
+  relocator on a miss) whose tier ranks the finding and never deletes it. A
+  slice no pass returned is reported as NOT REVIEWED.
+- Findings you decline and don't want raised again go to a per-repo
+  suppression store (`scripts/suppress.py`); later reviews shelve their
+  look-alikes.
+- Report and page: `scripts/render_report.py` writes
+  `.claude/reviews/<slug>-<date>.md` from `assets/report_template.md`;
+  `scripts/render_artifact.py` fills `assets/review_artifact.html`, a page
+  with one card per finding and filters by severity, file kind, PR comment
+  state, test verdict, slice and folder. Every number shown is the report's.
+- Comment check: `scripts/comments.py` and `assets/comment_check.workflow.js`
+  run independent passes that draft a one- or two-sentence inline PR comment
+  or a skip per finding; a majority makes a draft and anchors are checked at
+  the pinned commit. Nothing is posted without your yes for named numbers.
+- Roles: `finder` is now one pass per slice; new `merger`, `checker`,
+  `relocator` and `commenter`; the unused `hunter` and `arbiter` roles and
+  `findings_per_dimension` are gone. New caps `slice_lines`,
+  `slice_context`, `slice_passes`, `comment_batch`; `roles.py --passes`
+  replaces `--cap`, `--discovery` and `--verification`.
+- Tests: review unit tests (render, inputs, scan, slice, suppress, context
+  pack, comments) and `evals/unit/workflow_checks.cjs` for both workflows
+  (needs `node`; skipped without it).
+- Fixes from a trial review of a private 81-file, 15,000-line pull request:
+  `snapshot.py` reads blobs with one `git cat-file --batch` (pinning a
+  4,758-file repository went from over fifteen minutes to fifteen seconds);
+  an empty local config overlay counts as none, and a bad one is named in
+  the error; the workflow records its roles, so the report's Roles section
+  is filled; `comments.py merge` reads the saved Workflow output and fails
+  when no verdict matches instead of writing an empty file; review step 3
+  spells out `authority.json`.
+
 ## 1.1.1 (2026-12-15)
 
 - `scripts/plan_check.py` no longer rejects the Coverage table it wrote: the

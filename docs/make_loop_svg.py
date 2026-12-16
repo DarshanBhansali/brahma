@@ -68,13 +68,13 @@ MODES = [
         ('M', 'Judges grade every check', 'met, partial, missing or contradicted'),
         ('A', 'Converge', 'what the plan promised but is missing'),
     ], 'branch + living spec', [(2, 0), (3, 0)]),
-    ('review', '/vetala', 'only findings that survive proof', [
-        ('C', 'Scope and pin the commits', 'dimensions, preset and a secret scan'),
-        ('M', 'Finders and hunters', '12 dimensions · 4 attack areas'),
-        ('A', 'Merge duplicates', 'agreement becomes confidence'),
-        ('A', 'Quote-check every finding', 'a stronger model re-locates a miss'),
-        ('M', 'Skeptics', 'prove it with a command or a quote'),
-        ('A', 'Arbiter', 'rules only on split verdicts'),
+    ('review', '/vetala', 'every file read, evidence-ranked', [
+        ('C', 'Scope and pin the commits', 'checklist, preset and a secret scan'),
+        ('C', 'Slice the branch', 'every changed file in one slice'),
+        ('M', 'One pass per slice', 'with its linked files as context'),
+        ('A', 'Merge by place', 'kept once, passes counted'),
+        ('A', 'Grounding check', 'tier ranks it · nothing deleted'),
+        ('M', 'Report and comment check', 'PR comments only on your yes'),
     ], 'report + review page', []),
     ('fix', '/sanjivani', 'your call on every finding', [
         ('Y', 'Pick a fix for each finding', 'a fix, an alternative, or don’t fix'),

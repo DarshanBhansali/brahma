@@ -92,11 +92,43 @@ Not in this release yet. Research is the first mode published; this one follows.
 [↑ back to the diagram](../README.md)
 
 <a id="review"></a>
-## 4 · Review (`/vetala`): work in progress
+## 4 · Review (`/vetala`)
 
-<a id="review-1"></a><a id="review-2"></a><a id="review-3"></a><a id="review-4"></a><a id="review-5"></a><a id="review-6"></a>
+Use it to find what is broken or could go wrong on a branch compared with its base, before you test: start it with a branch name, or none for the current branch.
 
-Not in this release yet. Research is the first mode published; this one follows.
+<a id="review-1"></a>
+### 1. Scope and pin the commits
+
+The base and head commits are pinned, so a push during the run changes nothing, and `snapshot.py` captures the inputs (uncommitted work as a commit no branch points to). `scope.py` classifies the diff, suggests a preset by size, and picks the applicable entries of the review checklist; `scan.py` checks for secrets, destructive SQL and personal paths with no model calls. An unpushed branch gets `lint_changed.py`; a pushed pull request with CI uses the PR's CI results (`gh pr checks`) and never lints locally or runs its test suite, and one without CI does not run the test suite either: whether the tests prove the change is part of the review.
+
+<a id="review-2"></a>
+### 2. Slice the branch
+
+`slice.py` splits the changed files into slices along the folder layout (default at most `caps.slice_lines`, 2,500 changed lines each), keeping each test beside the module it tests. Every changed file is owned by exactly one slice, and the run stops if that ledger fails. Each slice also lists up to `caps.slice_context` (8) other changed files it is most linked to: a Python import, a mention of the file's name, or a mention of a SQL object the file defines. You see the scope, the slices, the role table and an agent ceiling, and nothing launches until you say yes.
+
+<a id="review-3"></a>
+### 3. One pass per slice
+
+One finder (`opus`, `medium`) reads each slice in full, with its context files, the review checklist, your team's rules, the standing decisions and the lint results, and reports every defect it finds with no cap, each with its impact, a suggested fix, a rationale and any alternatives. `--passes N` runs N passes per slice (default `caps.slice_passes`, 1). Each pass also says which of its files it read in full; one that did not read them all is reported.
+
+<a id="review-4"></a>
+### 4. Merge by place
+
+Findings at the same file and overlapping lines go to the merger (`opus`, `high`), which keeps one per defect and records how many passes raised it. That count ranks the finding; it never filters it. Look-alikes of findings you declined before are shelved using the repo's suppression store (`.claude/reviews/suppressions.json`).
+
+<a id="review-5"></a>
+### 5. Grounding check
+
+A cheap checker (`haiku`, `low`) looks for each finding's quoted code at the cited lines and whether the branch changed those lines; on a miss, a relocator (`sonnet`, `medium`) looks again. A finding found there is **grounded**; one whose quote is nowhere, or whose check failed, is **unverified** and shown one severity lower. Grounded code outside the branch's changes is flagged, since it may be pre-existing. Nothing is deleted by the check.
+
+<a id="review-6"></a>
+### 6. Report and comment check
+
+Findings are ordered by severity, then evidence tier, then how many passes raised them, and every number you see anywhere is the report's. The main session renders the report, fills "Before you test" and "Suggested order", and renders the review page with a card per finding showing impact, fix, rationale and alternatives, with filters by severity, file kind, PR comment state, test verdict, slice and folder. A slice no pass returned is listed as NOT REVIEWED. Then the comment check: independent passes of commenters (`opus`, `medium`, 3 passes, 1 under `quick`) re-read every finding in batches and each drafts a one- or two-sentence inline PR comment or a skip; a majority makes a draft, and every anchor is checked at the pinned commit. Nothing is posted until you name the numbers and say yes.
+
+**Output:** the report `.claude/reviews/<slug>-<YYYY-MM-DD>.md`, the review page (a private page when available, otherwise a local HTML file) and the comment drafts.
+
+Useful flags: `--base <ref>` compares against another base; `--path <subtree>` limits the review to one folder; `--deep` uses the deep preset (finders at high effort); `--passes N` reads each slice N times; `--no-comments` skips the comment check.
 
 [↑ back to the diagram](../README.md)
 
