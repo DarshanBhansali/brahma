@@ -4,7 +4,7 @@ export const meta = {
   phases: [{ title: 'Check', detail: 'one checker per batch of findings, every pass independent of the others' }],
 }
 
-// ---- arguments (supplied by the skill; see assets/modes/review.md step 12b)
+// ---- arguments (supplied by the skill; see assets/modes/review.md step 12a)
 const A = args || {}
 const REPO = A.repo
 const HEAD = A.head_sha

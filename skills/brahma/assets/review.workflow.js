@@ -341,7 +341,7 @@ return {
   meta: { repo: REPO, base: BASE, branch: BRANCH, range: RANGE, path: PATH, input_id: INPUT_ID, target_sha: HEAD_SHA,
           snapshot: SNAPSHOT, head_sha: HEAD_SHA ? `${HEAD_SHA}${SNAPSHOT ? ' (snapshot of uncommitted work)' : ''}` : '(not pinned)',
           base_sha: BASE_SHA || '(not pinned)', slices: SLICES.map(s => ({ key: s.key, title: s.title, files: s.own.length, lines: s.lines })),
-          passes: PASSES, finder_model: FINDER.model || 'inherit', merger_model: MERGER.model || 'inherit',
+          passes: PASSES, roles: ROLES, finder_model: FINDER.model || 'inherit', merger_model: MERGER.model || 'inherit',
           checker_model: CHECKER.model || 'inherit', dimensions: SLICES.map(s => s.key), checklist: CHECKLIST.map(d => d.key || d.title),
           agents: Object.values(dispatchCounts).reduce((a, b) => a + b, 0),
           rule_files: RULE_FILES.map(r => `${r.ref}:${r.path}`), libraries: LIBRARIES.map(l => l.name),

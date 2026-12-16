@@ -17,7 +17,7 @@ extra.json (written by review mode step 11):
     merge step did not catch).
 fixes.json (optional, the status of each finding after fixing, kept by hand): {"<n>": {"status": "fixed|skipped|declined|reverted|open",
     "files": [...], "note": "...", "decision": "the option the user chose"}}
-comments.json (written by comments.py merge, step 12b): each finding's PR comment state
+comments.json (written by comments.py merge, review step 12a): each finding's PR comment state
     (posted, draft, split, skip, duplicate), its N-of-M vote, the draft anchor and text, or skip reasons.
 verdicts.json (optional, from tests run to confirm or deny findings): {"<finding_id or n>":
     {"verdict": "confirmed|partly|refuted|reading|untestable", "note": "how it was checked"}}

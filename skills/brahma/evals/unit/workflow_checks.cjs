@@ -11,6 +11,7 @@ async function run(file, args, respond) {
   if(file==='review.workflow.js') {
     assert.equal(result.coverage.reconciled,true);
     assert.equal(result.meta.agents,calls.length);
+    assert.equal(typeof result.meta.roles,'object');
     assert.equal(result.numbers.findings,result.numbers.grounded+result.numbers.unverified);
   }
   return {result, calls};
