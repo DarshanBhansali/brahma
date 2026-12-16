@@ -147,8 +147,18 @@ class Anchors:
 def merge(args):
     result = rr.normalize_result(load(args.result))
     raw = load(args.results)
-    if isinstance(raw, dict):
-        raw = raw.get("results") or raw.get("result") or []
+    # Accept the bare list, the workflow's {"results": [...]}, or the saved Workflow output that wraps
+    # it in {"result": ...} (possibly as a JSON string).
+    for _ in range(3):
+        if isinstance(raw, str):
+            try:
+                raw = json.loads(raw)
+            except ValueError:
+                break
+        if isinstance(raw, dict):
+            raw = raw["results"] if "results" in raw else raw.get("result", [])
+    if not isinstance(raw, list):
+        raise ValueError("--results: no list of checker verdicts found")
     old = load(args.out, {}) or {}
     by_n = {n: f for n, f in numbered(result)}
     votes = {}
@@ -158,6 +168,8 @@ def merge(args):
         n = r.get("n", r.get("report_n"))
         if n in by_n and r.get("decision") in ("POST", "SKIP"):
             votes.setdefault(n, {})[r.get("pass", 1)] = r
+    if raw and not votes:
+        raise ValueError("--results: no verdict matches a numbered finding")
     anchors = Anchors(args.repo, args.head)
     out = {}
     for n, f in sorted(by_n.items()):

@@ -72,6 +72,17 @@ class CommentsTest(unittest.TestCase):
         self.assertEqual(code, 0, err)
         return json.loads(Path(out).read_text(encoding="utf-8"))
 
+    def test_merge_reads_the_saved_workflow_output(self):
+        verdicts = [{"n": 1, "decision": "SKIP", "reason": "speculative", "pass": 1}]
+        for wrapped in ({"summary": "s", "result": {"schema": "brahma-comment-check-v1", "results": verdicts}},
+                        {"result": json.dumps({"results": verdicts})}):
+            self.assertEqual(self.merge(wrapped)["F-C-HIGH"]["state"], "skip")
+        res = self.base / "passes.json"
+        res.write_text(json.dumps({"result": {"results": [{"n": 99, "decision": "SKIP", "reason": "r"}]}}), encoding="utf-8")
+        code, _, err = run("comments.py", "merge", "--result", self.result, "--results", res, "--repo", self.repo,
+                           "--head", self.head, "--out", self.base / "none.json")
+        self.assertEqual(code, 2, err)  # nothing matched: an error, not an empty comments.json
+
     def test_votes_make_draft_split_or_skip(self):
         post = {"decision": "POST", "path": "load/a.py", "line": 2, "body": "Fails &lt;here&gt;.", "reason": "r"}
         skip = {"decision": "SKIP", "reason": "speculative"}
