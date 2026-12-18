@@ -24,6 +24,9 @@ RESULT = {"meta": {"branch": "feat", "head_sha": "x"}, "numbers": {}, "confirmed
 ]}
 
 
+BODY = "**Priority:** LOW\n**Claim/impact:** Fails.\n**Proposed fix:** Guard it."
+
+
 class CommentsTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -84,19 +87,22 @@ class CommentsTest(unittest.TestCase):
         self.assertEqual(code, 2, err)  # nothing matched: an error, not an empty comments.json
 
     def test_votes_make_draft_split_or_skip(self):
-        post = {"decision": "POST", "path": "load/a.py", "line": 2, "body": "Fails &lt;here&gt;.", "reason": "r"}
+        post = {"decision": "POST", "path": "load/a.py", "line": 2, "body": BODY.replace("Fails.", "Fails &lt;here&gt;."),
+                "reason": "r"}
         skip = {"decision": "SKIP", "reason": "speculative"}
         c = self.merge([dict(post, n=3, **{"pass": 1}), dict(post, n=3, **{"pass": 2}), dict(skip, n=3, **{"pass": 3}),
                         dict(post, n=2, path="write/REQUESTS.md", **{"pass": 1}), dict(skip, n=2, **{"pass": 2}),
                         dict(skip, n=2, **{"pass": 3}), dict(skip, n=1, **{"pass": 1})])
         self.assertEqual((c["F-A-LOAD"]["state"], c["F-A-LOAD"]["votes"]), ("draft", "2/3"))
-        self.assertEqual(c["F-A-LOAD"]["draft"]["body"], "Fails <here>.")
+        # no pass voted a severity, so the posted Priority is the finder's (medium)
+        self.assertEqual(c["F-A-LOAD"]["draft"]["body"],
+                         BODY.replace("Fails.", "Fails <here>.").replace("LOW", "MEDIUM"))
         self.assertEqual(c["F-B-WRITE"]["state"], "split")
         self.assertEqual(c["F-C-HIGH"]["state"], "skip")
         self.assertEqual(c["F-C-HIGH"]["skip_reasons"], ["speculative"])
 
     def test_anchor_checked_at_pinned_commit(self):
-        base = {"decision": "POST", "body": "b", "reason": "r", "pass": 1}
+        base = {"decision": "POST", "body": BODY, "reason": "r", "pass": 1}
         c = self.merge([dict(base, n=3, path="a.py", line=2),  # suffix of load/a.py resolves
                         dict(base, n=2, path="write/REQUESTS.md", start_line=1, line=12),  # range too long
                         dict(base, n=1, path="z/test_z.py", line=1)])  # not in the commit
@@ -104,6 +110,50 @@ class CommentsTest(unittest.TestCase):
         self.assertEqual(c["F-A-LOAD"]["anchor_problem"], "")
         self.assertEqual(c["F-B-WRITE"]["anchor_problem"], "bad line range")
         self.assertEqual(c["F-C-HIGH"]["anchor_problem"], "file not at the pinned commit")
+
+    def test_severity_majority_sets_priority(self):
+        post = {"decision": "POST", "path": "load/a.py", "line": 2, "body": BODY, "reason": "r"}
+        c = self.merge([dict(post, n=3, severity="LOW", **{"pass": 1}), dict(post, n=3, severity="LOW", **{"pass": 2}),
+                        dict(post, n=3, severity="HIGH", **{"pass": 3}),
+                        dict(post, n=2, path="write/REQUESTS.md", line=1, severity="MEDIUM", **{"pass": 1}),
+                        dict(post, n=2, path="write/REQUESTS.md", line=1, severity="MEDIUM", **{"pass": 2}),
+                        dict(post, n=2, path="write/REQUESTS.md", line=1, severity="LOW", **{"pass": 3})])
+        a, b = c["F-A-LOAD"], c["F-B-WRITE"]
+        self.assertEqual((a["severity_finder"], a["severity_voted"]), ("medium", "low"))
+        self.assertEqual(a["severity_note"], "raised medium → voted low (2/3)")
+        self.assertTrue(a["draft"]["body"].startswith("**Priority:** LOW\n"))
+        self.assertEqual((b["severity_voted"], b["severity_note"]), ("medium", "voted medium (2/3)"))
+        self.assertTrue(b["draft"]["body"].startswith("**Priority:** MEDIUM\n"))
+
+    def test_severity_split_keeps_the_finders(self):
+        post = {"decision": "POST", "path": "load/a.py", "line": 2, "body": BODY, "reason": "r"}
+        c = self.merge([dict(post, n=3, severity=s, **{"pass": p}) for p, s in ((1, "LOW"), (2, "MEDIUM"), (3, "HIGH"))])
+        a = c["F-A-LOAD"]
+        self.assertEqual(a["severity_voted"], "medium")
+        self.assertEqual(a["severity_note"], "no majority (low, medium, high); finder's medium kept")
+        self.assertTrue(a["draft"]["body"].startswith("**Priority:** MEDIUM\n"))
+
+    def test_report_and_page_show_the_vote(self):
+        post = {"decision": "POST", "path": "load/a.py", "line": 2, "body": BODY, "reason": "r"}
+        comments = self.base / "comments.json"
+        self.merge([dict(post, n=3, severity="LOW", **{"pass": p}) for p in (1, 2, 3)], comments)
+        out = self.base / "md.md"
+        code, _, err = run("render_report.py", self.result, "--out", out, "--comments", comments)
+        self.assertIn(code, (0, 1), err)
+        row = next(line for line in out.read_text(encoding="utf-8").splitlines() if "[F-A-LOAD]" in line)
+        self.assertEqual(row.split("|")[2].strip(), "medium (raised medium → voted low (3/3))")
+        self.assertEqual(row.split("|")[1].strip(), "3")  # numbering stays the finder's
+        page = self.base / "page.html"
+        code, _, err = run("render_artifact.py", self.result, "--out", page, "--comments", comments)
+        self.assertEqual(code, 0, err)
+        self.assertIn("raised medium \\u2192 voted low (3/3)", page.read_text(encoding="utf-8").replace("→", "\\u2192"))
+
+    def test_body_must_use_the_three_labels(self):
+        base = {"decision": "POST", "path": "load/a.py", "line": 2, "reason": "r", "pass": 1}
+        c = self.merge([dict(base, n=3, body="Fails. Fix it."),
+                        dict(base, n=2, path="write/REQUESTS.md", line=1, body=BODY.replace("LOW", "Low"))])
+        self.assertEqual(c["F-A-LOAD"]["anchor_problem"], "not in the Priority / Claim/impact / Proposed fix format")
+        self.assertEqual(c["F-B-WRITE"]["anchor_problem"], "not in the Priority / Claim/impact / Proposed fix format")
 
     def test_posted_kept_and_not_reprepped(self):
         comments = self.base / "comments.json"

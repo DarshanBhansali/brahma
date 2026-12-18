@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.1 (2026-12-18)
+
+Review mode: the comment check.
+
+- PR comments are three lines, labels in bold: `**Priority:** HIGH|MEDIUM|LOW`,
+  `**Claim/impact:**`, `**Proposed fix:**`. `comments.py merge` marks a draft
+  in any other shape as not postable; the limit is 380 characters.
+- Each comment-check pass also votes a severity with a reason, at no extra
+  agent. When more than half agree, that severity is the posted Priority and
+  the report (`render_report.py --comments`) and page show it beside the
+  finder's; without a majority the finder's stands. Order and numbers stay
+  the finder's.
+
 ## 1.2.0 (2026-12-15)
 
 Review mode (`/vetala`, `/brahma review`).

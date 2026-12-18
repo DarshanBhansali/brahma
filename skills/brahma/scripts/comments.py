@@ -28,6 +28,7 @@ import argparse
 import html
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -37,9 +38,29 @@ _spec = importlib.util.spec_from_file_location("render_report", HERE / "render_r
 rr = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(rr)
 
-MAX_BODY = 300
+MAX_BODY = 380
+# A comment is three bold-labelled lines: **Priority:** HIGH|MEDIUM|LOW, **Claim/impact:**, **Proposed fix:**.
+BODY_FORMAT = re.compile(r"\*\*Priority:\*\* (HIGH|MEDIUM|LOW)\n\*\*Claim/impact:\*\* \S.*\n\*\*Proposed fix:\*\* \S.*")
 MAX_RANGE = 6
 KEEP_STATES = ("posted", "duplicate")
+SEVERITIES = ("HIGH", "MEDIUM", "LOW")
+
+
+def severity_vote(votes, finder):
+    """The checkers' severity: the one more than half the passes gave, else the finder's.
+    Returns (severity in lower case, its vote count, the passes, a note for the report and page)."""
+    given = [str(r.get("severity") or "").upper() for r in votes]
+    given = [s for s in given if s in SEVERITIES]
+    finder = str(finder or "").lower()
+    total = len(votes)
+    for s in SEVERITIES:
+        k = given.count(s)
+        if 2 * k > total:
+            voted = s.lower()
+            note = ("voted %s (%d/%d)" % (voted, k, total) if voted == finder
+                    else "raised %s → voted %s (%d/%d)" % (finder, voted, k, total))
+            return voted, k, total, note
+    return finder, 0, total, "no majority (%s); finder's %s kept" % (", ".join(s.lower() for s in given), finder)
 
 
 def kind(path):
@@ -141,6 +162,8 @@ class Anchors:
             return fixed, "empty comment"
         if len(body) > MAX_BODY:
             return fixed, "comment over %d characters" % MAX_BODY
+        if not BODY_FORMAT.fullmatch(body):
+            return fixed, "not in the Priority / Claim/impact / Proposed fix format"
         return fixed, ""
 
 
@@ -192,8 +215,15 @@ def merge(args):
                 break
         k, total = len(posts), len(v)
         state = "draft" if 2 * k > total else ("split" if k else "skip")
+        voted, _, _, sev_note = severity_vote([v[p] for p in sorted(v)], f.get("severity"))
+        if draft and not problem:  # the posted Priority is the voted severity
+            draft = dict(draft, body=re.sub(r"\A\*\*Priority:\*\* (HIGH|MEDIUM|LOW)",
+                                            "**Priority:** " + voted.upper(), draft["body"]))
         out[fid] = {"n": n, "title": f.get("title", ""), "file": f.get("file", ""), "kind": kind(f.get("file")),
                     "state": state, "votes": "%d/%d" % (k, total), "post_votes": k, "passes": total,
+                    "severity_finder": str(f.get("severity") or "").lower(), "severity_voted": voted,
+                    "severity_note": sev_note,
+                    "severity_reasons": [str(v[p].get("severity_reason") or "") for p in sorted(v)],
                     "draft": draft, "anchor_problem": problem,
                     "skip_reasons": [str(v[p].get("reason") or "") for p in sorted(v) if v[p]["decision"] == "SKIP"],
                     "url": ""}

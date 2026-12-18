@@ -329,6 +329,7 @@ th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: 
     c.appendChild(dl);
     if (f.comment) {
       var cmt = el("div", { class: "comment" }, [el("b", { text: "PR comment (" + f.comment.state + (f.comment.votes ? ", " + f.comment.votes + " checkers would post" : "") + ")" })]);
+      if (f.comment.severity_note) cmt.appendChild(el("div", { text: "Severity: " + f.comment.severity_note }));
       if (f.comment.where) cmt.appendChild(el("div", { class: "where", text: f.comment.where }));
       if (f.comment.body) cmt.appendChild(el("div", { class: "body", text: f.comment.body }));
       if (f.comment.url) cmt.appendChild(el("a", { href: f.comment.url, target: "_blank", rel: "noopener", text: f.comment.url }));

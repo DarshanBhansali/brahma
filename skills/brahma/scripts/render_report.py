@@ -285,7 +285,7 @@ def confirmed_table(items):
         rows.append(
             (
                 n,
-                item.get("severity", ""),
+                str(item.get("severity", "")) + (" (%s)" % item["severity_note"] if item.get("severity_note") else ""),
                 " + ".join(dims_of(item)),
                 item.get("title", "") + (" [" + item["finding_id"] + "]" if item.get("finding_id") else ""),
                 fmt_where(item),
@@ -694,6 +694,7 @@ def main(argv=None):
     parser.add_argument("--scanner", help="scan.py --json output file; fills {{SCANNER}}")
     parser.add_argument("--sort", choices=("severity", "confidence"), default="severity")
     parser.add_argument("--fixes", help="private finding decisions keyed by stable ID")
+    parser.add_argument("--comments", help="comments.json from comments.py merge: adds the severity vote to Sev")
     parser.add_argument(
         "--min-severity", default="low", choices=("critical", "high", "medium", "low"),
         help="confirmed findings below this go to a one-line list under the table (default low: all shown)",
@@ -711,6 +712,14 @@ def main(argv=None):
         if not isinstance(fixes, dict) or any(not isinstance(fix, dict) for fix in fixes.values()):
             raise ValueError("fixes must map finding IDs to decision objects")
         meta.update(parse_meta(args.meta))
+        if args.comments:  # the vote annotates Sev; severity and the numbering stay the finder's
+            votes = json.loads(Path(args.comments).read_text(encoding="utf-8"))
+            if not isinstance(votes, dict):
+                raise ValueError("comments must map finding IDs to comment objects")
+            for item in result.get("confirmed") or []:
+                note = (votes.get(item.get("finding_id") or "") or {}).get("severity_note")
+                if note:
+                    item["severity_note"] = str(note)
         date = args.date or datetime.date.today().isoformat()
         datetime.date.fromisoformat(date)
     except (OSError, ValueError) as exc:
