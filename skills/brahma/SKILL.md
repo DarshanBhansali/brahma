@@ -143,6 +143,6 @@ draft) and nothing is posted without the user's yes for named numbers.
 | `assets/dimensions.json` | the review checklist: kinds of defect with their sources and applies-when globs |
 | `assets/review.workflow.js`, `comment_check.workflow.js` | review: slice passes, merge and grounding tiers; the comment check |
 | `assets/report_template.md`, `review_artifact.html` | the review report and the review page template |
-| `memory/decisions.md`, `memory/lessons.md` | standing decisions about the harness; the lessons ledger (learn mode is a work in progress) |
+| `memory/decisions.md`, `memory/lessons.md` | standing decisions about the harness; the template for the lessons ledger, which lives outside the skill at `~/.claude/brahma/lessons.md` or `$BRAHMA_LESSONS` (learn mode is a work in progress) |
 | `scripts/*.py` | plan_check, query_check, research_check, research_terms, research_brief, research_recheck, save_return; review's scope, slice, context_pack, scan, lint_changed, render_report, render_artifact, comments and suppress; roles, steering, spec_init, snapshot, verify, run_state, run_evals and their helpers (standard library, `python -I`) |
 | `evals/unit/` | deterministic tests; `scripts/run_evals.py` runs them |

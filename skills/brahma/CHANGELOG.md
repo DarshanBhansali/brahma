@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.2 (2026-12-18)
+
+- Lessons now live outside the skill, in `~/.claude/brahma/lessons.md` (or the
+  file `$BRAHMA_LESSONS` names), so a plugin update no longer leaves them
+  behind and your repository names stay on your machine. `memory/lessons.md`
+  is now only the template for a new ledger.
+
 ## 1.2.1 (2026-12-18)
 
 Review mode: the comment check.
