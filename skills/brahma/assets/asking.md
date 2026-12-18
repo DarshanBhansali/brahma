@@ -48,7 +48,7 @@ Not the user's: which file to read next, how to phrase a search, the order of in
 
 ## End-of-run question
 
-Every mode ends with one question about the harness, built from the run and not a fixed sentence. Name up to two moments where the run went worse than it should: the user corrected something, a loop went round more than once for the same reason, a question turned out to be unnecessary or missing. Ask, for example: "The step reviewer sent step 3 back twice for an untested error path. Should build require a test for every error path before the review?" with options yes (record it as a lesson), no, and other. If the run had no such moment, ask nothing. On a yes, record it as a row in `memory/lessons.md` (learn mode, which folds lessons back into the harness, is a work in progress in this release).
+Every mode ends with one question about the harness, built from the run and not a fixed sentence. Name up to two moments where the run went worse than it should: the user corrected something, a loop went round more than once for the same reason, a question turned out to be unnecessary or missing. Ask, for example: "The step reviewer sent step 3 back twice for an untested error path. Should build require a test for every error path before the review?" with options yes (record it as a lesson), no, and other. If the run had no such moment, ask nothing. On a yes, record it as a row in the user's ledger, `~/.claude/brahma/lessons.md` (or the file `$BRAHMA_LESSONS` names), created from the template `<skill base dir>/memory/lessons.md` when missing; never in the skill folder, which an update replaces (learn mode, which folds lessons back into the harness, is a work in progress in this release).
 
 ## A repeat is a lesson
 
