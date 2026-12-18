@@ -14,3 +14,4 @@ through `scripts/steering.py` (`~/.claude/steering/*.md`, overridable per repo i
 | 2026-11-15 | Reports and specs stay private under `.claude/`; the team sees code and PRs only. | all |
 | 2026-11-16 | The user decides whether and how each finding is fixed, through a prompt; the harness never picks between alternatives or between a code change and a design change. | review, fix |
 | 2026-12-04 | Project standards live in steering files, never in this file or brahma's mode files; a new standing preference about the work goes to steering, one about the harness goes here. | all |
+| 2026-12-18 | PR comments are three lines, one short sentence each, labels in bold: `**Priority:** HIGH/MEDIUM/LOW`, `**Claim/impact:**`, `**Proposed fix:**`. Nothing else. | review |

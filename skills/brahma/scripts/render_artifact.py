@@ -65,7 +65,8 @@ def comment_of(c):
         where = "%s:%s%s" % (d["path"], ("%s-" % d["start_line"]) if d.get("start_line") else "", d.get("line", ""))
     return {"state": state, "votes": str(c.get("votes") or ""), "where": where, "body": str(d.get("body") or ""),
             "url": str(c.get("url") or ""), "problem": str(c.get("anchor_problem") or ""),
-            "skip_reasons": [str(r) for r in c.get("skip_reasons") or [] if r], "note": str(c.get("note") or "")}
+            "skip_reasons": [str(r) for r in c.get("skip_reasons") or [] if r], "note": str(c.get("note") or ""),
+            "severity_note": str(c.get("severity_note") or "")}
 
 
 def verdict_of(v):

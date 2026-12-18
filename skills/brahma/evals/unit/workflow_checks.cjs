@@ -97,7 +97,7 @@ async function run(file, args, respond) {
   r=await run('comment_check.workflow.js',cArgs,(p,o)=>o.label==='comment:p2:02'?null:{results:[]});
   assert.deepEqual(r.result.failed,['p2:02']);
   let cPrompt=''; await run('comment_check.workflow.js',{...cArgs,passes:1},(p)=>{cPrompt=p;return {results:[]}});
-  assert.match(cPrompt,/under 280 characters/); assert.match(cPrompt,/do not post anything/);
+  assert.match(cPrompt,/under 380 characters/); assert.match(cPrompt,/\*\*Priority:\*\* your severity/); assert.match(cPrompt,/severity, for POST and SKIP alike/); assert.match(cPrompt,/\*\*Claim\/impact:\*\*/); assert.match(cPrompt,/\*\*Proposed fix:\*\*/); assert.match(cPrompt,/do not post anything/);
   await assert.rejects(()=>run('comment_check.workflow.js',{...cArgs,batches:[]},()=>({results:[]})),/required/);
   console.log('Workflow acceptance regression scenarios passed');
 })().catch(e=>{console.error(e);process.exit(1)});
