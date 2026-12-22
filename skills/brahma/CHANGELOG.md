@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.3 (2026-12-22)
 
 Plan mode: the plan's page stays current.
 
