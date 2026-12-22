@@ -91,7 +91,8 @@ with stable IDs (`P1-M3`, never reused), every phase outlined and only the next 
 with no code or file paths; `scripts/plan_check.py` must pass (structure, dependencies, waves, coverage
 against requirements.md, retired IDs) before the critic, the analyze gate (`assets/analyze_brief.md`)
 and the user see it; the user approves the outline and the detailed phase, then gives a final yes on the
-exact bytes; the plan is published as a private page that is republished as it changes. Specialists for
+exact bytes; the plan is published as a private page from its first checked draft (marked as a draft until
+the final yes) and republished to the same link whenever plan.md or progress.md changes. Specialists for
 risky work come from `assets/specialists.json`.
 
 ## Review in one paragraph
