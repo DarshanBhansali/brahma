@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.2.4 (2026-12-22)
+
+Research mode: the research page.
+
+- `scripts/research_page.py` draws research.md as one self-contained page,
+  from research.md and nothing else: the research question as its heading,
+  the author, the question with the requirements it is judged against, the
+  short answer, a summary strip in plain words, the decision, the options
+  against the requirements (option letters in their own column, cells
+  coloured meets, partial, no or unknown), the evidence by crux with its
+  strength, the Plan of action, and the sources, collapsible and linked. A
+  section research.md lacks shows as missing; nothing is filled in for it.
+- The template gains two optional lines: `Author:` at the top, and
+  `**Short answer:**` in the Decision, shown whole; without it the page uses
+  the Recommendation's first sentence. The frame now opens with the research
+  question, ending in a question mark.
+- Step 12 publishes the page as a private artifact once `research_check.py`
+  passes and keeps it current as the plan's page is kept: one link, recorded
+  with the SHA-256 of the last published bytes in `research_page.json`,
+  republished from disk after any change to research.md and skipped when the
+  bytes match.
+
 ## 1.2.3 (2026-12-22)
 
 Plan mode: the plan's page stays current.
