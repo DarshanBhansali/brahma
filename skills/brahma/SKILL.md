@@ -26,7 +26,7 @@ This release ships **research**, **plan**, **change** and **review**. Each mode'
 
 | Mode | Alias | Status |
 |---|---|---|
-| research | sanjaya | ready: `.claude/specs/<slug>/research.md`, decision first, with a plan of action |
+| research | sanjaya | ready: `.claude/specs/<slug>/research.md`, decision first, with a plan of action, and a private research page drawn from it by `scripts/research_page.py` |
 | plan, change | drishti | ready: `.claude/specs/<slug>/requirements.md`, `progress.md` and `plan.md`, a phased plan sized to the work, checked by `scripts/plan_check.py`, approved phase by phase, published as a private page |
 | build | nirmana | work in progress |
 | review | vetala | ready: `.claude/reviews/<branch-slug>-<date>.md` and a review page, every changed file in one slice, findings ranked by their evidence, PR comment drafts posted only on your yes |
@@ -77,7 +77,10 @@ project names, and run as the `brahma-researcher` agent with no web tools; a sec
 model answers the high-rank cruxes, a cold reader (`assets/reader_check_brief.md`) who sees only
 research.md must be able to say what to do first and how to know it worked, a fresh claim checker
 (`assets/claim_check_brief.md`) checks every claim behind the decision against its capture, and
-`scripts/research_check.py` must pass before research.md is shown.
+`scripts/research_check.py` must pass before research.md is shown. `scripts/research_page.py` then draws research.md
+as one page (the question as its heading, the short answer, the options against the requirements, the
+evidence and the sources), published as a private artifact and redrawn to the same link whenever
+research.md changes; research.md stays the record.
 
 ## Plan and change in one paragraph
 
@@ -145,5 +148,5 @@ draft) and nothing is posted without the user's yes for named numbers.
 | `assets/review.workflow.js`, `comment_check.workflow.js` | review: slice passes, merge and grounding tiers; the comment check |
 | `assets/report_template.md`, `review_artifact.html` | the review report and the review page template |
 | `memory/decisions.md`, `memory/lessons.md` | standing decisions about the harness; the template for the lessons ledger, which lives outside the skill at `~/.claude/brahma/lessons.md` or `$BRAHMA_LESSONS` (learn mode is a work in progress) |
-| `scripts/*.py` | plan_check, query_check, research_check, research_terms, research_brief, research_recheck, save_return; review's scope, slice, context_pack, scan, lint_changed, render_report, render_artifact, comments and suppress; roles, steering, spec_init, snapshot, verify, run_state, run_evals and their helpers (standard library, `python -I`) |
+| `scripts/*.py` | plan_check, query_check, research_check, research_page (research.md as one page), research_terms, research_brief, research_recheck, save_return; review's scope, slice, context_pack, scan, lint_changed, render_report, render_artifact, comments and suppress; roles, steering, spec_init, snapshot, verify, run_state, run_evals and their helpers (standard library, `python -I`) |
 | `evals/unit/` | deterministic tests; `scripts/run_evals.py` runs them |

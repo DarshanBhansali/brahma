@@ -1,10 +1,14 @@
 # {{SLUG}}: research
 
+Author: <!-- optional: the person this research is for, shown on its page; delete the line to leave the page without one -->
+
 Written {{DATE}}. Every source below was fetched, its title matched and its summary checked against the abstract or page.
 
 ## Decision
 
 **Recommendation:** <!-- The option, in one sentence, and how strong the evidence behind it is. -->
+
+**Short answer:** <!-- optional: the answer in plain words, for the page's heading ("Keep X, change Y"), never a bare option letter; without it the page uses the Recommendation's first sentence -->
 
 **Confidence:** <!-- high (every high-rank crux strong), medium (stable, but a high-rank crux is thin) or low (not stable: name the crux it hangs on) -->
 
@@ -31,7 +35,7 @@ Tags: gate (a check that must pass before anything is built on it; at least one,
 
 ## Problem and frame
 
-<!-- The decision in one sentence ("whether and how to ..."). -->
+<!-- The research question, ending in a question mark (the page's heading), then the decision in one sentence ("whether and how to ..."). -->
 
 - **Problem:** <!-- what hurts today, for whom, and how we know; or "unknown" (then What would change it says when doing nothing wins) -->
 - **Scope:** <!-- in, out, who uses it; or "unknown" -->
