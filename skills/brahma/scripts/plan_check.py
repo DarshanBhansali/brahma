@@ -3,7 +3,7 @@
 
     python -I plan_check.py --plan <spec dir>/plan.md [--requirements <spec dir>/requirements.md]
                             [--previous <older plan.md>] [--progress <spec dir>/progress.md]
-                            [--write [--html <path>]] [--json]
+                            [--write [--html <path> [--draft]]] [--json]
 
 Reads only the Phases, Milestones and Retired sections and the "### <ID>:" step headings, outside
 HTML comments and fenced blocks, so example headings and checkboxes are never taken for milestones.
@@ -37,7 +37,9 @@ SPEC.md from before 0.12.0 (an "Acceptance criteria" section, checks AC1, AC2) i
 Check 2. With --previous a milestone retired before must stay under "## Retired". With --write and
 --html <path> it also writes the plan as one self-contained page, statuses read from --progress
 (the IDs leading each Done and Blocked item; a phase's milestones can start only once every earlier
-phase's last Checkpoints item says "checkpoint passed" and all that phase's current milestones are done). It also fails on a plan
+phase's last Checkpoints item says "checkpoint passed" and all that phase's current milestones are done). With --draft
+the page says, above everything else, that the plan is a draft awaiting approval, and "Can start now" becomes what
+starts once it is approved. It also fails on a plan
 with no detailed phase or an outline phase before a detailed one, a checkpoint that names no check and two requirements checks sharing an ID.
 Standard library only; Python 3.9.
 """
@@ -731,6 +733,8 @@ summary:hover{background:var(--lane)}summary:focus-visible{outline:2px solid var
 .body li{margin:3px 0}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
+.draft{margin:18px 0 0;padding:12px 16px;border:1px solid var(--gilt);border-left-width:4px;border-radius:10px;background:var(--card);font-size:14.5px;max-width:75ch}
+.draft strong{color:var(--gilt)}
 @media(max-width:720px){summary{grid-template-columns:20px minmax(0,1fr) auto}summary .id{grid-column:2}summary .oc{grid-column:2/4}
 summary .facts{grid-column:2/4}summary .st{grid-row:1;grid-column:3}.body{padding-left:48px}.ph-head{grid-template-columns:auto minmax(0,1fr)}
 .ph-head .meta{grid-column:2}.ph-head p{grid-column:1/3}}
@@ -739,7 +743,7 @@ summary .facts{grid-column:2/4}summary .st{grid-row:1;grid-column:3}.body{paddin
 """
 
 
-def page(plan, computed, title, status):
+def page(plan, computed, title, status, draft=False):
     esc = escape
     phases, milestones, steps, text = plan["phases"], plan["milestones"], plan["steps"], plan["text"]
     ready = sorted([m for m, st in status.items() if st == "can start"], key=sort_key)
@@ -784,17 +788,20 @@ def page(plan, computed, title, status):
                       f'<p>Done when: {esc(ph["checkpoint"])}</p></div>{"".join(rows)}</section>')
     sub = esc(size.group(1)[:1].upper() + size.group(1)[1:]) if size else ""
     rule_html = f'<p class="sub rule">{esc(rule.group(1))}</p>' if rule else ""
+    banner = ('<p class="draft" role="note"><strong>Draft, awaiting your approval.</strong> Nothing here is approved or '
+              'built yet. This page is redrawn under the same link as the plan changes.</p>') if draft else ""
+    ready_label = "Can start once approved" if draft else "Can start now"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="claude:search" content="{attr(search)}">
 <style>{PAGE_CSS}</style></head><body><div class="wrap">
-<div class="eyebrow"><b></b>brahma plan</div>
-<h1>{esc(title)}</h1><p class="sub">{sub}</p>{rule_html}
+<div class="eyebrow"><b></b>brahma plan{" · draft" if draft else ""}</div>
+<h1>{esc(title)}</h1><p class="sub">{sub}</p>{rule_html}{banner}
 <div class="stats"><div><span>Phases</span><strong>{len(phases)}</strong></div>
 <div><span>Milestones</span><strong>{n_done} / {len(milestones)}</strong></div>
 <div><span>Waves</span><strong>{len(computed)}</strong></div>
-<div><span>Can start now</span><div class="ids mono">{esc(", ".join(ready) or "nothing")}</div></div></div>
+<div><span>{ready_label}</span><div class="ids mono">{esc(", ".join(ready) or "nothing")}</div></div></div>
 <div class="bar" aria-label="Progress by phase">{"".join(bars)}</div>
 <h2>Roadmap</h2><div class="scroll">{drawing}</div>
 <div class="legend"><span><i class="dot can"></i>can start</span><span><i class="dot"></i>waiting</span>
@@ -812,6 +819,7 @@ def main(argv=None):
     parser.add_argument("--progress", help="progress.md: statuses for the page (IDs leading Done and Blocked items)")
     parser.add_argument("--write", action="store_true", help="when every check passes: rewrite Waves and Coverage, write plan.svg")
     parser.add_argument("--html", help="with --write: also write the plan as one self-contained HTML page here")
+    parser.add_argument("--draft", action="store_true", help="with --html: mark the page as a draft awaiting approval")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     path = Path(args.plan)
@@ -838,7 +846,7 @@ def main(argv=None):
         write_file(svg, draw(plan["phases"], plan["milestones"], report["waves"], title, status=status))
         report["svg"] = str(svg)
         if args.html:
-            write_file(args.html, page(plan, report["waves"], title, status))
+            write_file(args.html, page(plan, report["waves"], title, status, draft=args.draft))
             report["html"] = str(args.html)
     elif args.write:
         report["written"] = "nothing: fix the problems first"

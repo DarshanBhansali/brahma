@@ -170,6 +170,17 @@ class PlanCheckTest(Base):
         self.assertIn('<span class="st outline">outline</span>', html)  # P2 is an outline phase
         self.assertIn("light-dark(", html)  # reads in light and dark themes
         self.assertIn("<svg", html)
+        self.assertNotIn('class="draft"', html)  # an approved plan carries no draft banner
+
+    def test_draft_page_says_it_awaits_approval(self):
+        path, page = self.plan(GOOD), self.dir / "plan.html"
+        code, _, err = run("plan_check.py", "--plan", path, "--write", "--html", page, "--draft")
+        self.assertEqual(code, 0, err)
+        html = page.read_text(encoding="utf-8")
+        self.assertIn('<p class="draft" role="note"><strong>Draft, awaiting your approval.</strong>', html)
+        self.assertIn("brahma plan · draft</div>", html)
+        self.assertIn('Can start once approved</span><div class="ids mono">P1-M1</div>', html)
+        self.assertNotIn("Can start now", html)
 
     def test_a_milestone_not_parallel_gets_its_own_wave(self):
         text = GOOD.replace("| P2-M2 | The report shows what changed | P2-M1 | - | yes |", "| P2-M2 | The report shows what changed | - | - | yes |")
