@@ -153,7 +153,7 @@ phase as it is detailed, with a final yes on the exact files.
 
 **Output:** `.claude/specs/<slug>/requirements.md`, `plan.md` and `progress.md`, plus a page with the
 plan drawn as a roadmap (`plan.html`, `plan.svg`), published as a private artifact where the host
-supports it and republished as the plan changes. Build mode is not released yet: the detailed phase's
+supports it from the first checked draft (marked as a draft until you approve) and republished under the same link whenever `plan.md` or `progress.md` changes. Build mode is not released yet: the detailed phase's
 steps are what you, or an agent you direct, build from.
 
 **Details:** [every plan step](docs/steps.md#plan)

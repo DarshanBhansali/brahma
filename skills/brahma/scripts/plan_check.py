@@ -38,8 +38,9 @@ Check 2. With --previous a milestone retired before must stay under "## Retired"
 --html <path> it also writes the plan as one self-contained page, statuses read from --progress
 (the IDs leading each Done and Blocked item; a phase's milestones can start only once every earlier
 phase's last Checkpoints item says "checkpoint passed" and all that phase's current milestones are done). With --draft
-the page says, above everything else, that the plan is a draft awaiting approval, and "Can start now" becomes what
-starts once it is approved. It also fails on a plan
+the page says, above everything else, that the plan is a draft awaiting approval (or, once any milestone is done,
+that its changes await approval), and "Can start now" becomes what starts once it is approved; --draft without
+--write and --html is a usage error. It also fails on a plan
 with no detailed phase or an outline phase before a detailed one, a checkpoint that names no check and two requirements checks sharing an ID.
 Standard library only; Python 3.9.
 """
@@ -788,8 +789,14 @@ def page(plan, computed, title, status, draft=False):
                       f'<p>Done when: {esc(ph["checkpoint"])}</p></div>{"".join(rows)}</section>')
     sub = esc(size.group(1)[:1].upper() + size.group(1)[1:]) if size else ""
     rule_html = f'<p class="sub rule">{esc(rule.group(1))}</p>' if rule else ""
-    banner = ('<p class="draft" role="note"><strong>Draft, awaiting your approval.</strong> Nothing here is approved or '
-              'built yet. This page is redrawn under the same link as the plan changes.</p>') if draft else ""
+    if draft and n_done:  # a revision or the next phase drafted on top of approved, partly built work
+        banner = ('<p class="draft" role="note"><strong>Draft: the changes on this page await your approval.</strong> '
+                  'Milestones marked done stay done. This page is redrawn under the same link as the plan changes.</p>')
+    elif draft:
+        banner = ('<p class="draft" role="note"><strong>Draft, awaiting your approval.</strong> Nothing here is approved or '
+                  'built yet. This page is redrawn under the same link as the plan changes.</p>')
+    else:
+        banner = ""
     ready_label = "Can start once approved" if draft else "Can start now"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -822,6 +829,8 @@ def main(argv=None):
     parser.add_argument("--draft", action="store_true", help="with --html: mark the page as a draft awaiting approval")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    if args.draft and not (args.write and args.html):
+        parser.error("--draft needs --write and --html: it marks the page those write")
     path = Path(args.plan)
     if not path.is_file():
         print(f"plan_check.py: {path} not found", file=sys.stderr)

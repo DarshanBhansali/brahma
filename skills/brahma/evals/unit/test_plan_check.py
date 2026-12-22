@@ -182,6 +182,24 @@ class PlanCheckTest(Base):
         self.assertIn('Can start once approved</span><div class="ids mono">P1-M1</div>', html)
         self.assertNotIn("Can start now", html)
 
+    def test_draft_over_built_work_says_only_the_changes_await_approval(self):
+        path, page = self.plan(GOOD), self.dir / "plan.html"
+        progress = self.dir / "progress.md"
+        progress.write_text("# p\n\n## Done\n\n- P1-M1: recorded\n", encoding="utf-8")
+        code, _, err = run("plan_check.py", "--plan", path, "--write", "--html", page, "--progress", progress, "--draft")
+        self.assertEqual(code, 0, err)
+        html = page.read_text(encoding="utf-8")
+        self.assertIn("<strong>Draft: the changes on this page await your approval.</strong>", html)
+        self.assertNotIn("Nothing here is approved", html)
+        self.assertIn('id="P1-M1"><summary><i class="dot done">', html)
+
+    def test_draft_without_write_and_html_is_a_usage_error(self):
+        path = self.plan(GOOD)
+        for extra in ((), ("--write",)):
+            code, _, err = run("plan_check.py", "--plan", path, "--draft", *extra)
+            self.assertEqual(code, 2, err)
+            self.assertIn("--draft needs --write and --html", err)
+
     def test_a_milestone_not_parallel_gets_its_own_wave(self):
         text = GOOD.replace("| P2-M2 | The report shows what changed | P2-M1 | - | yes |", "| P2-M2 | The report shows what changed | - | - | yes |")
         text = text.replace("| P2-M1 | Two runs are compared field by field | - | P1-M1 | yes |", "| P2-M1 | Two runs are compared field by field | - | P1-M1 | no |")

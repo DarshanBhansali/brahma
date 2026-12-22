@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+Plan mode: the plan's page stays current.
+
+- The page is published as soon as the first draft passes `plan_check.py`,
+  headed as a draft awaiting approval (`plan_check.py --draft`; once any
+  milestone is done the banner says only the changes await approval), and
+  republished to the same artifact after each critic and analyze round and
+  each change made while approving. The final yes drops the banner.
+- Any change to `plan.md` or `progress.md` republishes it, not only changes to
+  `plan.md`. The slug, link and SHA-256 of the last published bytes live in
+  `<spec dir>/plan_page.json`; a republish whose bytes match is skipped.
+- Pages (plan and review) are published from disk by path, never pasted into
+  the tool call, which cost the page's size in output tokens each time.
+- While build mode is unreleased, step 12's reply gives whoever builds by hand
+  the full checker command to rerun and republish after each Done line.
+
 ## 1.2.2 (2026-12-18)
 
 - Lessons now live outside the skill, in `~/.claude/brahma/lessons.md` (or the
